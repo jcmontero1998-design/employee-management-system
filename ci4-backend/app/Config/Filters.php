@@ -18,11 +18,14 @@ class Filters extends BaseConfig
      * @var array
      */
     public $aliases = [
-        'csrf'          => CSRF::class,
+        #'csrf'          => CSRF::class,
         'toolbar'       => DebugToolbar::class,
         'honeypot'      => Honeypot::class,
         'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
+        'cors'          => \App\Filters\Cors::class,
+        'auth'          => \App\Filters\AuthFilter::class,
+        'permission'    => \App\Filters\PermissionFilter::class,
     ];
 
     /**
@@ -33,16 +36,36 @@ class Filters extends BaseConfig
      */
     public $globals = [
         'before' => [
+            #'cors',
+            // This ensures the filter ignores the login/refresh process
+            'auth' => [
+                'except' => [
+                    'api/login',
+                    'api/refresh',
+                    'api/register',
+                    '*/login',
+                    '*/refresh'
+                ]
+            ],
+        ],
+        'after' => []
+    ];
+    /* public $globals = [
+        'before' => [
+            'auth',
+            'permission',
+            'cors',
             // 'honeypot',
             // 'csrf',
             // 'invalidchars',
         ],
         'after' => [
-            'toolbar',
+            #'cors',
+            //'toolbar', #for debugbar return details for development only
             // 'honeypot',
             // 'secureheaders',
         ],
-    ];
+    ]; */
 
     /**
      * List of filter aliases that works on a

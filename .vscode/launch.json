@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Listen for Xdebug (v2)",
+      "type": "php",
+      "request": "launch",
+      "port": 9000,
+      "pathMappings": {
+        "C:/xampp/htdocs/githubprojectsystem/employee-management-system/ci4-backend": "${workspaceFolder}"
+      }
+    }
+  ]
+}

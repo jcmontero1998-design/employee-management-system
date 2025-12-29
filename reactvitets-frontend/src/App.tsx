@@ -1,0 +1,62 @@
+import { Routes, Route, Navigate } from "react-router-dom";
+import { useAuth } from "./hooks/AuthContext";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Invoice from "./pages/Invoice";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import RequirePermission from "./components/RequirePermission";
+import MainLayout from "./components/MainLayout";
+import "./App.css";
+
+function App() {
+  const { user, ready } = useAuth();
+
+  // If we haven't checked for cookies yet, show nothing (or a spinner)
+  if (!ready) {
+    return (
+      <div className="spinner-container">
+        <div className="spinner"></div>
+      </div>
+    );
+  }
+
+  return (
+    <Routes>
+      {/* 1. The Root Redirect Logic */}
+      <Route
+        path="/"
+        element={
+          user ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <Navigate to="/login" replace />
+          )
+        }
+      />
+
+      {/* 2. Public route */}
+      <Route path="/login" element={<Login />} />
+
+      {/* 3. Protected routes */}
+      <Route element={<ProtectedRoute />}>
+        {/* We nest the Layout inside the Protection */}
+        <Route element={<MainLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/invoice"
+            element={
+              <RequirePermission permission="viewInvoice">
+                <Invoice />
+              </RequirePermission>
+            }
+          />
+        </Route>
+      </Route>
+
+      {/* 4. Catch-all: Redirect unknown routes to login or dashboard */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+export default App;

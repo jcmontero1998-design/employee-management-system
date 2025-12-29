@@ -1,0 +1,74 @@
+CRITICAL - 2025-12-29 00:45:30 --> Argument 3 passed to CodeIgniter\HTTP\Response::deleteCookie() must be of the type string, null given, called in C:\xampp\htdocs\githubprojectsystem\employee-management-system\ci4-backend\app\Controllers\AuthController.php on line 170
+in SYSTEMPATH\HTTP\ResponseTrait.php on line 659.
+ 1 APPPATH\Controllers\AuthController.php(170): CodeIgniter\HTTP\Response->deleteCookie('access_token', 'C:\\', null)
+ 2 SYSTEMPATH\CodeIgniter.php(925): App\Controllers\AuthController->logout()
+ 3 SYSTEMPATH\CodeIgniter.php(480): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\AuthController))
+ 4 SYSTEMPATH\CodeIgniter.php(349): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(68): CodeIgniter\CodeIgniter->run()
+CRITICAL - 2025-12-29 00:46:38 --> Argument 3 passed to CodeIgniter\HTTP\Response::deleteCookie() must be of the type string, null given, called in C:\xampp\htdocs\githubprojectsystem\employee-management-system\ci4-backend\app\Controllers\AuthController.php on line 171
+in SYSTEMPATH\HTTP\ResponseTrait.php on line 659.
+ 1 APPPATH\Controllers\AuthController.php(171): CodeIgniter\HTTP\Response->deleteCookie('access_token', 'C:\\', null)
+ 2 SYSTEMPATH\CodeIgniter.php(925): App\Controllers\AuthController->logout()
+ 3 SYSTEMPATH\CodeIgniter.php(480): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\AuthController))
+ 4 SYSTEMPATH\CodeIgniter.php(349): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 FCPATH\index.php(68): CodeIgniter\CodeIgniter->run()
+DEBUG - 2025-12-29 00:47:08 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 00:47:08 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 00:47:08 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 00:51:50 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 00:51:50 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 00:51:50 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 00:58:26 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 00:58:26 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 00:58:26 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 00:58:28 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 00:58:28 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 00:58:28 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 00:58:30 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 00:58:30 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 00:58:30 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 00:59:34 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 00:59:34 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 00:59:34 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 00:59:36 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 00:59:36 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 00:59:36 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:01:20 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:01:20 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:01:20 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:01:23 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:01:23 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:01:23 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:02:14 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:02:14 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:02:14 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:02:16 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:02:16 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:02:16 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:02:33 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:02:33 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:02:34 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:03:12 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:03:12 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:03:12 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:04:34 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:04:34 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:04:34 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:04:35 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:04:35 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:04:35 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 01:04:40 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 01:04:40 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 01:04:40 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 03:42:59 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 03:42:59 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 03:42:59 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 03:47:08 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 03:47:08 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 03:47:08 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 04:09:49 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 04:09:49 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 04:09:49 --> Login successful for user ID: 1
+DEBUG - 2025-12-29 04:22:53 --> Login request data: {"email":"admin@example.com","password":"password123","remember":false}
+DEBUG - 2025-12-29 04:22:53 --> User from DB: {"id":"1","name":null,"email":"admin@example.com","password":"$2y$10$M8s\/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL\/q\/qiCCEYd0MW","permissions":"[\"viewInvoice\", \"createInvoice\"]","created_at":"2025-12-29 13:49:52"}
+DEBUG - 2025-12-29 04:22:53 --> Login successful for user ID: 1

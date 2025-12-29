@@ -1,9 +1,23 @@
 {
     "cSpell.words": [
+        "APPPATH",
         "codeigniter",
         "contentsecuritypolicy",
+        "curlrequest",
+        "debugbar",
         "FCPATH",
+        "githubprojectsystem",
+        "htpasswd",
+        "httponly",
+        "invalidchars",
+        "nosniff",
         "secureheaders",
-        "SYSTEMPATH"
-    ]
+        "SYSTEMPATH",
+        "VITE",
+        "WRITEPATH",
+        "yourproductiondomain"
+    ],
+    "editor.formatOnPaste": true,
+    "editor.formatOnSave": true
+
 }

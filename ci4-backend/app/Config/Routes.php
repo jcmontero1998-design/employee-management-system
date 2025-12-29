@@ -35,7 +35,46 @@ $routes->set404Override();
 
 // We get a performance increase by specifying the default
 // route since we don't have to scan directories.
-$routes->get('/', 'Home::index');
+#$routes->get('/', 'Home::index');
+/* $routes->group('api', function ($routes) {
+    $routes->resource('employees', ['controller' => 'EmployeeController']);
+}); */
+// app/Config/Routes.php
+
+$routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
+
+    // --- Public Auth Routes (No 'auth' filter here) ---
+    $routes->post('login', 'AuthController::login');
+    $routes->post('refresh', 'AuthController::refresh');
+    $routes->post('logout', 'AuthController::logout');
+    $routes->post('register', 'AuthController::register');
+
+    // --- Protected Routes (Require 'auth' filter) ---
+
+    // Get current user data
+    $routes->get('me', 'AuthController::me', ['filter' => 'auth']);
+
+    // Employee routes (CRUD)
+    $routes->resource('employees', [
+        'controller' => 'EmployeeController',
+        'filter'     => 'auth'
+    ]);
+
+    // Invoice routes with permission checks
+    $routes->get('invoice', 'InvoiceController::index', [
+        'filter' => 'auth,permission:viewInvoice'
+    ]);
+
+    $routes->post('invoice', 'InvoiceController::create', [
+        'filter' => 'auth,permission:createInvoice'
+    ]);
+
+    $routes->delete('invoice/(:num)', 'InvoiceController::delete/$1', [
+        'filter' => 'auth,permission:deleteInvoice'
+    ]);
+});
+
+
 
 /*
  * --------------------------------------------------------------------
