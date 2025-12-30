@@ -11,14 +11,33 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo      # TypeScript incremental build info
 
-# Editor directories and files
+
+# ------------------------------
+# Editor / IDE
+# ------------------------------
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# ------------------------------
+# Environment files
+# ------------------------------
+.env
+.env.local
+.env.*.local
+
+# ------------------------------
+# OS generated files
+# ------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
