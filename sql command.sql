@@ -1,19 +1,3 @@
-CREATE TABLE employees (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100),
-    position VARCHAR(100),
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  name VARCHAR(100),
-  email VARCHAR(100) UNIQUE,
-  password VARCHAR(255),
-  permissions JSON NULL,
-  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
 
 CREATE TABLE refresh_tokens (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -22,3 +6,6 @@ CREATE TABLE refresh_tokens (
   expires_at DATETIME,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
+
+INSERT INTO users (email, password, permissions) 
+VALUES ('admin@example.com', '$2y$10$M8s/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL/q/qiCCEYd0MW', '["viewInvoice", "createInvoice"]');

@@ -55,4 +55,36 @@ abstract class BaseController extends Controller
 
         // E.g.: $this->session = \Config\Services::session();
     }
+    public function formatFullname($employee, $format = 'last_first_middle')
+    {
+        $firstname = $employee['firstname'];
+        $middlename = $employee['middlename'];
+        $lastname = $employee['lastname'];
+        $extension = isset($employee['extension']) ? $employee['extension'] : '';
+
+
+        switch ($format) {
+            case 'first_middle_last':
+                $fullname = $firstname;
+                if ($middlename) $fullname .= " " . substr($middlename, 0, 1) . ".";
+                $fullname .= " $lastname";
+                break;
+
+            case 'first_last':
+                $fullname = "$firstname $lastname";
+                break;
+
+            case 'last_first':
+                $fullname = "$lastname, $firstname";
+                if ($middlename) $fullname .= " $middlename";
+                break;
+            default:
+                $fullname = "$lastname";
+                if ($extension) $fullname .= " $extension.";
+                $fullname .= ", $firstname";
+                if ($middlename) $fullname .= " $middlename";
+                break;
+        }
+        return $fullname;
+    }
 }

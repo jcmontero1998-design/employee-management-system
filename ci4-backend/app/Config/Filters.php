@@ -42,7 +42,7 @@ class Filters extends BaseConfig
                 'except' => [
                     'api/login',
                     'api/refresh',
-                    'api/register',
+                    #'api/register',
                     '*/login',
                     '*/refresh'
                 ]

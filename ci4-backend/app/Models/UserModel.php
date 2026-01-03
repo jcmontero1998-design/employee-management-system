@@ -10,10 +10,9 @@ class UserModel extends Model
     protected $primaryKey = 'id';
 
     protected $allowedFields = [
-        'name',
         'email',
         'password',
-        'permissions'
+        'user_group_id',
     ];
 
     protected $casts = [
@@ -21,4 +20,9 @@ class UserModel extends Model
     ];
 
     protected $returnType = 'array';
+
+    public function getUserByEmail($email)
+    {
+        return $this->where('email', $email)->first();
+    }
 }

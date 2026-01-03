@@ -3,6 +3,8 @@
 namespace App\Controllers;
 
 use App\Models\UserModel;
+use App\Models\UserPermissionModel;
+use App\Models\EmployeeModel;
 use App\Models\RefreshTokenModel;
 use CodeIgniter\API\ResponseTrait;
 
@@ -29,10 +31,12 @@ class AuthController extends BaseController
         $remember = $data['remember'] ?? false;
 
         $userModel = new UserModel();
+        $userPermissionModel = new UserPermissionModel();
         $refreshModel = new RefreshTokenModel();
+        $employeeModel = new EmployeeModel();
 
         // Fetch user by email
-        $user = $userModel->where('email', $data['email'])->first();
+        $user = $userModel->getUserByEmail(trim($data['email']));
         log_message('debug', 'User from DB: ' . json_encode($user));
 
         if (!$user) {
@@ -40,6 +44,9 @@ class AuthController extends BaseController
             return $this->failUnauthorized('Invalid credentials');
         }
 
+        $permissionData = $userPermissionModel->getPermissionsById($user['user_group_id']);
+        $employeeData = $employeeModel->getEmployeeByUserId($user['id']);
+        #log_message('debug', json_encode(json_decode($permissionData['permissions'])));
         // Verify password against hashed password
         if (!password_verify(trim($data['password']), $user['password'])) {
             log_message('debug', 'Password verification failed');
@@ -47,6 +54,7 @@ class AuthController extends BaseController
         }
 
         // Generate tokens
+        $user['permissions'] = json_decode($permissionData['permissions']);
         $accessToken = generateAccessToken($user);
         $refreshToken = bin2hex(random_bytes(40));
         $expires = $remember ? '+30 days' : '+7 days';
@@ -67,7 +75,7 @@ class AuthController extends BaseController
         $this->response->setCookie([
             'name' => 'access_token',
             'value' => $accessToken,
-            'expire' => 900, // 15 min
+            'expire' => 1800, // 15 min
             'path' => '/',
             'domain' => $domain,
             'secure' => $secure,
@@ -94,7 +102,10 @@ class AuthController extends BaseController
             'user' => [
                 'id' => $user['id'],
                 'email' => $user['email'],
-                'permissions' => $user['permissions'] ?? []
+                'permissions' => $user['permissions'] ?? [],
+                'fullname' => $this->formatFullname($employeeData, 'default'),
+                'gender' => $employeeData['gender'] ?? null,
+
             ],
             'access_token' => $accessToken
         ]);
@@ -112,46 +123,65 @@ class AuthController extends BaseController
         $refreshModel = new RefreshTokenModel();
         $tokenData = $refreshModel->where('token', $refreshToken)->first();
 
+        // Validate refresh token
         if (!$tokenData || strtotime($tokenData['expires_at']) < time()) {
             return $this->failUnauthorized();
         }
 
+        // Fetch user and permissions
         $user = (new UserModel())->find($tokenData['user_id']);
+        $permissionData = (new UserPermissionModel())->find($tokenData['user_id']);
+        $user['permissions'] = json_decode($permissionData['permissions']);
+
+        // Generate new access token
         $accessToken = generateAccessToken($user);
+
+        // Generate new refresh token
+        $newRefreshToken = bin2hex(random_bytes(40));
+        $expiresAt = date('Y-m-d H:i:s', strtotime('+7 days'));
+
+        // Optionally delete old refresh token
+        $refreshModel->where('token', $refreshToken)->delete();
+
+        // Save new refresh token in DB
+        $refreshModel->insert([
+            'user_id' => $tokenData['user_id'],
+            'token' => $newRefreshToken,
+            'expires_at' => $expiresAt,
+        ]);
 
         // Environment-based settings
         $isProd = (env('CI_ENVIRONMENT') === 'production');
-        $domain = $isProd ? env('COOKIE_DOMAIN') : ""; // Use null for localhost
-        $secure = $isProd; // Must be false for local HTTP, true for production HTTPS
+        $domain = $isProd ? env('COOKIE_DOMAIN') : "";
+        $secure = $isProd;
 
-
-        $accessToken = generateAccessToken($user);
-        $refreshToken = bin2hex(random_bytes(40));
-        $expires = '+7 days';
-
-        // Set cookies for localhost
+        // Set access token cookie
         $this->response->setCookie([
             'name' => 'access_token',
             'value' => $accessToken,
-            'expire' => 900,        // 15 min
+            'expire' => 1800,        // 15 min
             'path' => '/',
-            'domain' => $domain,          // empty for localhost
-            'secure' => $secure,       // false for HTTP
+            'domain' => $domain,
+            'secure' => $secure,
             'httponly' => true,
             'samesite' => 'Lax'
         ]);
+
+        // Set refresh token cookie
         $this->response->setCookie([
             'name' => 'refresh_token',
-            'value' => $refreshToken,
-            'expire' => strtotime($expires),
+            'value' => $newRefreshToken,
+            'expire' => strtotime('+7 days'),
             'path' => '/',
-            'domain' => $domain,          // empty for localhost
-            'secure' => $secure,       // false for HTTP
+            'domain' => $domain,
+            'secure' => $secure,
             'httponly' => true,
             'samesite' => 'Lax'
         ]);
+
         return $this->respond(['message' => 'Token Refreshed']);
     }
+
 
     public function logout()
     {

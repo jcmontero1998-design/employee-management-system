@@ -1,9 +1,6 @@
 import axios from "axios";
 
-const baseURL =
-  import.meta.env.VITE_APP_ENV === 'production'
-    ? 'https://yourproductiondomain.com/api'
-    : 'http://localhost/githubprojectsystem/employee-management-system/ci4-backend/public/api';
+const baseURL = import.meta.env.VITE_API_URL;
 
 const api = axios.create({
   baseURL,

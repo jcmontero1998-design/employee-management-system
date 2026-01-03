@@ -1,12 +1,14 @@
+import "./App.css";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { useAuth } from "./hooks/AuthContext";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import Invoice from "./pages/Invoice";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RequirePermission from "./components/RequirePermission";
 import MainLayout from "./components/MainLayout";
-import "./App.css";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import Invoice from "./pages/Invoice";
+import Employee from "./pages/Employee/IndexPage";
+import EmployeeForm from "./pages/Employee/EmployeeForm";
 
 function App() {
   const { user, ready } = useAuth();
@@ -42,6 +44,30 @@ function App() {
         {/* We nest the Layout inside the Protection */}
         <Route element={<MainLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route
+            path="/employee"
+            element={
+              <RequirePermission permission="viewEmployee">
+                <Employee />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="/employee/create"
+            element={
+              <RequirePermission permission="createEmployee">
+                <EmployeeForm />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="/employee/edit/:id"
+            element={
+              <RequirePermission permission="updateEmployee">
+                <EmployeeForm />
+              </RequirePermission>
+            }
+          />
           <Route
             path="/invoice"
             element={

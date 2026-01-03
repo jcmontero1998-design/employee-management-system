@@ -13,6 +13,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       const res = await api.get("/me", {
         withCredentials: true,
       });
+      //console.log("User:", res.data);
       setUser(res.data);
     } catch {
       setUser(null);

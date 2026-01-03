@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 :root {
   --base-clr: #f7f7f7;
@@ -17,7 +17,7 @@
 }
 
 html {
-  font-family: Poppins, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: Poppins, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.5rem;
 }
 
@@ -26,6 +26,94 @@ body {
   min-height: 100dvh;
   background-color: var(--base-clr);
   color: var(--text-clr);
-  display: grid;
+  /*  display: grid; */
   grid-template-columns: auto 1fr;
+}
+
+.main-div{
+  width: 100%;
+  font-size: 13px;
+
+  input, button{
+    font-size: 13px;
+  }
+  
+}
+
+
+.table-container{
+  position: relative;
+  z-index: 9999;
+}
+
+/* Layout wrapper to push footer down */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Ensure the main content area grows to fill space */
+main,
+.main-content {
+  flex: 1;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  /* Fallback for most browsers */
+  width: -moz-available;
+  /* For older Firefox versions */
+  width: -webkit-fill-available;
+  /* For Safari/WebKit */
+  width: stretch;
+  /* Modern standard */
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+/* 1. The Backdrop (Fade in) */
+.modal-backdrop-custom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1040;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  /* Allows clicking through when hidden */
+}
+
+.modal-backdrop-custom.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 2. The Modal Container */
+.modal.custom-fade {
+  display: block !important;
+  /* Always block, controlled by opacity */
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal.custom-fade.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 3. The Slide-Down Effect */
+.modal.custom-fade .modal-dialog {
+  transform: translateY(-50px);
+  transition: transform 0.3s ease-out;
+}
+
+.modal.custom-fade.visible .modal-dialog {
+  transform: translateY(0);
 }

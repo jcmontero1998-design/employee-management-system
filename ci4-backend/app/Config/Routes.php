@@ -60,8 +60,9 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
         'filter'     => 'auth'
     ]);
 
+
     // Invoice routes with permission checks
-    $routes->get('invoice', 'InvoiceController::index', [
+    /* $routes->get('invoice', 'InvoiceController::index', [
         'filter' => 'auth,permission:viewInvoice'
     ]);
 
@@ -71,7 +72,7 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
 
     $routes->delete('invoice/(:num)', 'InvoiceController::delete/$1', [
         'filter' => 'auth,permission:deleteInvoice'
-    ]);
+    ]); */
 });
 
 

@@ -23,6 +23,7 @@ export default function Sidebar() {
 
   // Determine if parent should be active based on current path
   const isDashboardActive = location.pathname.startsWith("/dashboard");
+  const isEmployeeActive = location.pathname.startsWith("/employee");
   const isCreateActive = location.pathname.startsWith("/create");
   const isTodoActive = location.pathname.startsWith("/todo");
 
@@ -50,6 +51,18 @@ export default function Sidebar() {
               ? <i className={`bi bi-speedometer ${isDashboardActive ? "active-color" : ""}`}></i>  
               : <><i className={`bi bi-speedometer ${isDashboardActive ? "active-color" : ""}`}></i>
                 <span className={`${isDashboardActive ? "active-color" : ""}`}>Dashboard</span></>
+            }
+            
+          </NavLink>
+        </li>
+
+        {/* Employee */}
+        <li className={`${isEmployeeActive ? "active" : ""}`}>
+          <NavLink to="/employee">
+            {isClosed 
+              ? <i className={`bi bi-people-fill ${isEmployeeActive ? "active-color" : ""}`}></i>  
+              : <><i className={`bi bi-people-fill ${isEmployeeActive ? "active-color" : ""}`}></i>
+                <span className={`${isEmployeeActive ? "active-color" : ""}`}>Employee</span></>
             }
             
           </NavLink>
