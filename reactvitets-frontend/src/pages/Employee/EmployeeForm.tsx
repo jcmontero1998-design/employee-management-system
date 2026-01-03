@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useForm, FormProvider } from "react-hook-form";
+import type { SubmitHandler } from "react-hook-form";
+import "react-datepicker/dist/react-datepicker.css";
 
 import api from "../../api";
 import LoadingPage from "../../components/LoadingPage";
-import AddressForm from "../../components/AddressForm";
+import FormAddress from "../../components/FormAddress";
 import type { Employee } from "../../types/employee";
+import FormSelect from "../../components/FormSelect";
+import { FormDatePicker } from "../../components/FormDatePicker";
+import type { Option } from "../../components/FormSelect";
 
 const EmployeeForm = () => {
   const { id } = useParams();
@@ -15,9 +20,9 @@ const EmployeeForm = () => {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
 
-  /* =========================
-     React Hook Form
-  ========================= */
+  // =========================
+  // React Hook Form
+  // =========================
   const methods = useForm<Employee>({
     defaultValues: {
       firstname: "",
@@ -33,14 +38,31 @@ const EmployeeForm = () => {
         barangay: "",
         zipcode: "",
       },
+      gender: "male",
+      birthdate: "",
+      birthplace: "",
+      civil_status: "single",
+      contact: 0,
     },
   });
 
-  const { handleSubmit, reset, register } = methods;
+  const { handleSubmit, reset, register, control } = methods;
 
-  /* =========================
-     Load data for EDIT
-  ========================= */
+  interface FormSelectAcceptableValues {
+    gender: "male" | "female" | "other";
+    //status: "active" | "inactive";
+    //departmentId: number;
+  }
+
+  const genderOptions: Option<FormSelectAcceptableValues["gender"]>[] = [
+    { value: "male", label: "Male" },
+    { value: "female", label: "Female" },
+    { value: "other", label: "Other" },
+  ];
+
+  // =========================
+  // Load data for EDIT
+  // =========================
   useEffect(() => {
     if (!isEdit) return;
 
@@ -49,7 +71,6 @@ const EmployeeForm = () => {
       .get(`/employees/${id}`)
       .then((res) => {
         const userData: Employee = res.data;
-
         reset({
           firstname: userData.firstname ?? "",
           middlename: userData.middlename ?? "",
@@ -64,6 +85,11 @@ const EmployeeForm = () => {
             barangay: "",
             zipcode: "",
           },
+          gender: userData.gender ?? "male",
+          birthdate: userData.birthdate ?? "",
+          birthplace: userData.birthplace ?? "",
+          civil_status: userData.civil_status ?? "",
+          contact: userData.contact ?? "",
         });
       })
       .catch((err) => {
@@ -78,28 +104,35 @@ const EmployeeForm = () => {
       .finally(() => setLoading(false));
   }, [id, isEdit, navigate, reset]);
 
-  /* =========================
-     Submit
-  ========================= */
-  const onSubmit = async (data: Employee) => {
-    setSaving(true);
-
-    const payload = new FormData();
-
+  // =========================
+  // Submit
+  // =========================
+  function appendFormData(formData: FormData, data: Employee) {
     Object.entries(data).forEach(([key, value]) => {
-      if (typeof value === "object") {
-        payload.append(key, JSON.stringify(value)); // address
+      if (value !== null && value !== undefined) {
+        if (typeof value === "object") {
+          formData.append(key, JSON.stringify(value));
+        } else {
+          formData.append(key, String(value));
+        }
       } else {
-        payload.append(key, value ?? "");
+        formData.append(key, "");
       }
     });
+  }
 
-    const request = isEdit
-      ? api.post(`/employees/${id}`, payload)
-      : api.post("/employees", payload);
+  const onSubmit: SubmitHandler<Employee> = async (data) => {
+    setSaving(true);
+    const payload = new FormData();
+    appendFormData(payload, data);
 
-    await request.finally(() => setSaving(false));
-    navigate("/employees");
+    try {
+      if (isEdit) await api.post(`/employees/${id}`, payload);
+      else await api.post("/employees", payload);
+      navigate("/employees");
+    } finally {
+      setSaving(false);
+    }
   };
 
   if (loading) return <LoadingPage />;
@@ -108,17 +141,13 @@ const EmployeeForm = () => {
     <div className="container-fluid p-4">
       <div className="card shadow-sm">
         <div className="card-header bg-white">
-          <h4 className="mb-0">
-            {isEdit ? "Edit Employee" : "Add Employee"}
-          </h4>
+          <h4 className="mb-0">{isEdit ? "Edit Employee" : "Add Employee"}</h4>
         </div>
 
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="card-body">
-            {/* =========================
-               BASIC INFO
-            ========================= */}
-            <div className="row g-3 mb-4">
+            
+            <div className="row g-3 mb-3">
               <div className="col-md-3">
                 <label className="form-label fw-bold">Last Name</label>
                 <input
@@ -156,14 +185,30 @@ const EmployeeForm = () => {
               </div>
             </div>
 
-            {/* =========================
-               ADDRESS FORM
-            ========================= */}
-            <AddressForm />
+            <FormAddress />
 
-            {/* =========================
-               ACTIONS
-            ========================= */}
+            <div className="row g-3 mb-3">
+              <div className="col-md-3">
+                <FormSelect<Employee, FormSelectAcceptableValues["gender"]>
+                  name="gender"
+                  label="Gender"
+                  control={control}
+                  options={genderOptions}
+                  rules={{ required: "Gender is required" }}
+                />
+              </div>
+
+              <div className="col-md-3">
+                <FormDatePicker
+                  name="birthdate"
+                  control={control}
+                  label="Birthdate"
+                  required
+                />
+              </div>
+            </div>
+
+            {/* ACTIONS */}
             <div className="mt-4">
               <button className="btn btn-primary me-2" disabled={saving}>
                 {saving ? "Saving..." : "Save Changes"}

@@ -1,10 +1,24 @@
+export interface Address {
+  street: string;
+  province: string;
+  municipality: string;
+  barangay: string;
+  zipcode: string;
+}
 export interface Employee {
   id?: number;
   name: string;
   email: string;
+  contact: number;
   firstname: string;
   middlename?: string;
   lastname: string;
   extension?: string;
   status: "hired" | "terminated" | "resigned" | "onboarding";
+  address: Address;
+  gender: "male" | "female" | "other";
+  birthdate: Date | string;
+  birthplace: string;
+  civil_status: "married" | "widowed" | "single";
+  
 }

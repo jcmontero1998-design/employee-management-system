@@ -59,6 +59,13 @@ main,
   flex: 1;
 }
 
+.address-div{
+  div.col-md-2{
+    flex-grow: 1;
+  }
+}
+
+
 footer {
   position: fixed;
   bottom: 0;
