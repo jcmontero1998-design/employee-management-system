@@ -42,7 +42,7 @@ const EmployeeForm = () => {
       birthdate: "",
       birthplace: "",
       civil_status: "single",
-      contact: 0,
+      contact: "",
     },
   });
 
@@ -50,7 +50,7 @@ const EmployeeForm = () => {
 
   interface FormSelectAcceptableValues {
     gender: "male" | "female" | "other";
-    //status: "active" | "inactive";
+    civilStatus: "married" | "widowed" | "single";
     //departmentId: number;
   }
 
@@ -58,6 +58,13 @@ const EmployeeForm = () => {
     { value: "male", label: "Male" },
     { value: "female", label: "Female" },
     { value: "other", label: "Other" },
+  ];
+  const civilStatusOptions: Option<
+    FormSelectAcceptableValues["civilStatus"]
+  >[] = [
+    { value: "single", label: "Single" },
+    { value: "married", label: "Married" },
+    { value: "widowed", label: "Widowed" },
   ];
 
   // =========================
@@ -127,9 +134,16 @@ const EmployeeForm = () => {
     appendFormData(payload, data);
 
     try {
-      if (isEdit) await api.post(`/employees/${id}`, payload);
-      else await api.post("/employees", payload);
-      navigate("/employees");
+      if (isEdit) {
+        await api.put(`/employees/${id}`, payload, {
+          headers: { "Content-Type": "application/json" },
+        });
+      } else {
+        await api.post("/employees", payload, {
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      navigate("/employee");
     } finally {
       setSaving(false);
     }
@@ -138,7 +152,7 @@ const EmployeeForm = () => {
   if (loading) return <LoadingPage />;
 
   return (
-    <div className="container-fluid p-4">
+    <div className="container-fluid p-2">
       <div className="card shadow-sm">
         <div className="card-header bg-white">
           <h4 className="mb-0">{isEdit ? "Edit Employee" : "Add Employee"}</h4>
@@ -146,7 +160,6 @@ const EmployeeForm = () => {
 
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="card-body">
-            
             <div className="row g-3 mb-3">
               <div className="col-md-3">
                 <label className="form-label fw-bold">Last Name</label>
@@ -187,7 +200,7 @@ const EmployeeForm = () => {
 
             <FormAddress />
 
-            <div className="row g-3 mb-3">
+            <div className="row g-3">
               <div className="col-md-3">
                 <FormSelect<Employee, FormSelectAcceptableValues["gender"]>
                   name="gender"
@@ -204,6 +217,49 @@ const EmployeeForm = () => {
                   control={control}
                   label="Birthdate"
                   required
+                />
+              </div>
+              <div className="col-md-5">
+                <label className="form-label fw-bold">Birthplace</label>
+                <input
+                  className="form-control"
+                  autoComplete="off"
+                  {...register("birthplace", { required: true })}
+                />
+              </div>
+            </div>
+            <div className="row g-3">
+              <div className="col-md-3">
+                <FormSelect<Employee, FormSelectAcceptableValues["civilStatus"]>
+                  name="civil_status"
+                  label="Civil Status"
+                  control={control}
+                  options={civilStatusOptions}
+                  rules={{ required: "Civil Status is required" }}
+                />
+              </div>
+              <div className="col-md-3">
+                <label className="form-label fw-bold">Contact</label>
+                <input
+                  className="form-control"
+                  autoComplete="off"
+                  type="text"
+                  {...register("contact", { required: true })}
+                />
+              </div>
+              <div className="col-md-5">
+                <label className="form-label fw-bold">Email</label>
+                <input
+                  className="form-control"
+                  autoComplete="off"
+                  type="email"
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: "Invalid email address",
+                    },
+                  })}
                 />
               </div>
             </div>

@@ -1,6 +1,6 @@
 import "./App.css";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useAuth } from "./hooks/AuthContext";
+import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./routes/ProtectedRoute";
 import RequirePermission from "./components/RequirePermission";
 import MainLayout from "./components/MainLayout";

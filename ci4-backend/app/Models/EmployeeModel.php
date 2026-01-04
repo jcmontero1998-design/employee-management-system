@@ -23,7 +23,7 @@ class EmployeeModel extends Model
         'status'
     ];
 
-    protected $useTimestamps = true; // auto manage created_at / updated_at
+    protected $useTimestamps = false; // auto manage created_at / updated_at
     #protected $createdField  = 'created_at';
     #protected $updatedField  = 'updated_at';
 

@@ -73,6 +73,9 @@ class EmployeeController extends ResourceController
             return $this->failForbidden('You cannot view this employee');
         }
 
+        if (isset($employee['address'])) {
+            $employee['address'] = json_decode($employee['address'], true);
+        }
 
         return $this->respond($employee);
     }
@@ -91,7 +94,13 @@ class EmployeeController extends ResourceController
         }
 
         $id = $this->model->insert($data);
-        return $this->respondCreated(['id' => $id]);
+        return $this->respondCreated([
+            'status'  => 'success',
+            'message' => 'Employee created successfully',
+            'data'    => [
+                'id' => $id
+            ]
+        ]);
     }
 
     public function update($id = null)
@@ -103,12 +112,28 @@ class EmployeeController extends ResourceController
         }
 
         if (isset($data['address'])) {
+            // Ensure address is valid JSON
             $data['address'] = json_encode(json_decode($data['address'], true));
         }
+        // Debug: log the data to check before updating
+        #log_message('debug', 'Updating employee: ' . $id . ' ' . print_r($data, true));
 
+        $employeeBefore = $this->model->find($id);
+        log_message('debug', 'Before update: ' . print_r($employeeBefore, true));
+
+        $rules = [
+            'email' => 'required|valid_email|is_unique[employees.email,id,' . $id . ']'
+        ];
+        $this->model->setValidationRules($rules);
         $this->model->update($id, $data);
+
+        $employeeAfter = $this->model->find($id);
+        log_message('debug', 'After update: ' . print_r($employeeAfter, true));
+
+
         return $this->respond(['message' => 'Employee updated']);
     }
+
 
     public function delete($id = null)
     {

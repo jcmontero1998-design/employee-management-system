@@ -1,5 +1,5 @@
 
-import { useAuth } from "../hooks/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 

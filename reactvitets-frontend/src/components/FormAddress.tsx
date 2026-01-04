@@ -1,10 +1,9 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Select from "react-select";
 import { Controller, useFormContext } from "react-hook-form";
 
 import { useProvinces, useCities, useBarangays } from "../hooks/usePSGC";
 import { mapToSelectOptions } from "../utils/psgcMapper";
-import { useDebounce } from "../hooks/useDebounce";
 import zipData from "../data/ph-zip-codes.json";
 import type { Employee } from "../types/employee";
 
@@ -27,13 +26,6 @@ const AddressForm = () => {
   const provinceOptions = mapToSelectOptions(provinces);
   const cityOptions = mapToSelectOptions(cities);
   const barangayOptions = mapToSelectOptions(barangays);
-
-  const [search, setSearch] = useState("");
-  const debouncedSearch = useDebounce(search, 300);
-
-  const filteredBarangays = barangayOptions.filter((b) =>
-    b.label.toLowerCase().includes(debouncedSearch.toLowerCase())
-  );
 
   useEffect(() => {
     if (!provinceCode || !cityCode) return;
@@ -58,18 +50,20 @@ const AddressForm = () => {
     <div className="address-div">
       <h6 className="mb-1">Address Information</h6>
 
-      <div className="row">
+      <div className="row g-3">
         {/* STREET */}
         <div className="col-md-3">
           <div className="mb-3">
             <label className="form-label fw-bold">Street</label>
             <input
-  className="form-control"
-  {...register("address.street", { required: "Street is required" })}
-/>
-{errors.address?.street && (
-  <small className="text-danger">{errors.address.street.message}</small>
-)}
+              className="form-control"
+              {...register("address.street")}
+            />
+            {errors.address?.street && (
+              <small className="text-danger">
+                {errors.address.street.message}
+              </small>
+            )}
           </div>
         </div>
         {/* PROVINCE */}
@@ -79,7 +73,6 @@ const AddressForm = () => {
             <Controller
               name="address.province"
               control={control}
-              rules={{ required: true }}
               render={({ field }) => (
                 <Select
                   {...field}
@@ -105,7 +98,6 @@ const AddressForm = () => {
             <Controller
               name="address.municipality"
               control={control}
-              rules={{ required: true }}
               render={({ field }) => (
                 <Select
                   {...field}
@@ -127,13 +119,12 @@ const AddressForm = () => {
             <Controller
               name="address.barangay"
               control={control}
-              rules={{ required: true }}
               render={({ field }) => (
                 <Select
                   {...field}
-                  options={filteredBarangays}
-                  value={filteredBarangays.find((o) => o.value === field.value)}
-                  onInputChange={setSearch}
+                  options={barangayOptions}
+                  value={barangayOptions.find((o) => o.value === field.value)}
+                  onChange={(o) => field.onChange(o?.value || "")}
                   placeholder="Search Barangay"
                   isDisabled={!cityCode}
                   isClearable
@@ -149,10 +140,7 @@ const AddressForm = () => {
             <input
               className="form-control"
               disabled
-              {...register("address.zipcode", {
-                required: true,
-                pattern: /^\d{4}$/,
-              })}
+              {...register("address.zipcode")}
             />
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useAuth } from "../hooks/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 export default function Dashboard() {
   const { user, logout, ready } = useAuth();

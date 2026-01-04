@@ -23,7 +23,7 @@ export const FormDatePicker = <T extends FieldValues>({
   maxDate,
 }: FormDatePickerProps<T>) => {
   return (
-    <div className="mb-3">
+    <>
       <label className="form-label fw-bold">{label}</label>
       <Controller
         name={name}
@@ -50,6 +50,6 @@ export const FormDatePicker = <T extends FieldValues>({
           </>
         )}
       />
-    </div>
+    </>
   );
 };
