@@ -1,13 +1,15 @@
 interface PageHeaderProps {
   title: string;
   buttonLabel?: string;
+  buttonType?: string;
   onButtonClick?: () => void;
   showButton?: boolean;
 }
 
 const PageHeader = ({
   title,
-  buttonLabel = "Add",
+  buttonLabel = "Add Page",
+  buttonType = "add",
   onButtonClick,
   showButton = true,
 }: PageHeaderProps) => {
@@ -23,6 +25,7 @@ const PageHeader = ({
                 className="btn btn-primary btn-sm"
                 onClick={onButtonClick}
               >
+                {buttonType == "add" && <i className="bi bi-plus-circle me-2"></i>}
                 {buttonLabel}
               </button>
             )}

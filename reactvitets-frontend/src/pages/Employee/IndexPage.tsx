@@ -92,8 +92,10 @@ const Employees = () => {
     <>
       <PageHeader
         title="Employee List"
-        buttonLabel="+ Add Employee"
+        buttonLabel="Add Employee"
+        buttonType="add"
         onButtonClick={handleAdd}
+        
       />
 
       <TableControls
@@ -146,14 +148,14 @@ const Employees = () => {
                         className="btn btn-sm btn-primary me-2"
                         onClick={() => navigate(`/employee/edit/${emp.id}`)}
                       >
-                        <i className="bi bi-pencil-square"></i>
+                       <i className="bi bi-pencil-fill"></i>
                       </button>
 
                       <button
                         className="btn btn-sm btn-danger"
                         onClick={() => handleDelete(emp.id!)}
                       >
-                        Delete
+                        <i className="bi bi-trash-fill"></i>
                       </button>
                     </td>
                   </tr>
