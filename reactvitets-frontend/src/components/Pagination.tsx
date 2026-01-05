@@ -19,15 +19,14 @@ const Pagination: React.FC<PaginationProps> = ({
 
   if (totalPages <= 1) return null;
 
+  const start = (page - 1) * perPage + 1;
+  const end = Math.min(page * perPage, total);
+
   const getPages = () => {
     const pages: number[] = [];
 
     for (let p = 1; p <= totalPages; p++) {
-      if (
-        p === 1 ||
-        p === totalPages ||
-        Math.abs(p - page) <= 2
-      ) {
+      if (p === 1 || p === totalPages || Math.abs(p - page) <= 2) {
         pages.push(p);
       }
     }
@@ -36,17 +35,23 @@ const Pagination: React.FC<PaginationProps> = ({
   };
 
   return (
-    <nav className={`d-flex justify-content-between align-items-center ${className}`}>
+    <nav
+      className={`d-flex justify-content-between align-items-center ${className}`}
+    >
+      {/* LEFT INFO */}
       <span className="text-muted">
-        Page {page} of {totalPages}
+        Showing <strong>{start}</strong> to <strong>{end}</strong> of{" "}
+        <strong>{total}</strong> entries
       </span>
 
+      {/* PAGINATION */}
       <ul className="pagination mb-0">
         {/* Previous */}
         <li className={`page-item ${page === 1 ? "disabled" : ""}`}>
           <button
             className="page-link"
             onClick={() => onPageChange(page - 1)}
+            disabled={page === 1}
           >
             Previous
           </button>
@@ -71,6 +76,7 @@ const Pagination: React.FC<PaginationProps> = ({
           <button
             className="page-link"
             onClick={() => onPageChange(page + 1)}
+            disabled={page === totalPages}
           >
             Next
           </button>

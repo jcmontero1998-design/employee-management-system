@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import Pagination from "../../components/Pagination";
 import TableControls from "../../components/TableControls";
 import LoadingPage from "../../components/LoadingPage";
-
+import PageHeader from "../../components/PageHeader";
 interface Sort {
   field: string;
   order: "ASC" | "DESC";
@@ -89,13 +89,12 @@ const Employees = () => {
   };
 
   return (
-    <div className="container mt-4 table-container">
-      <div className="d-flex justify-content-between align-items-center mb-3">
-        <h4>Employee List</h4>
-        <button className="btn btn-primary" onClick={handleAdd}>
-          + Add Employee
-        </button>
-      </div>
+    <div className="container table-container ps-2 pe-2 ms-0 me-0 mt-2">
+      <PageHeader
+        title="Employee List"
+        buttonLabel="+ Add Employee"
+        onButtonClick={handleAdd}
+      />
 
       <TableControls
         search={search}
@@ -119,46 +118,49 @@ const Employees = () => {
         <p className="text-center">No employees found</p>
       ) : (
         <>
-          <table className="table table-bordered">
-            <thead>
-              <tr>
-                <th onClick={() => handleSort("id")}>ID</th>
-                <th onClick={() => handleSort("name")}>Name</th>
-                <th onClick={() => handleSort("email")}>Email</th>
-                <th onClick={() => handleSort("status")}>Status</th>
-                <th onClick={() => handleSort("created_at")}>Created</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody>
-              {employees.map((emp) => (
-                <tr key={emp.id}>
-                  <td>{emp.id}</td>
-                  <td>{formatFullname(emp, "last_first_middle")}</td>
-                  <td>{emp.email}</td>
-                  <td>
-                    <EmployeeStatus status={emp.status} />
-                  </td>
-                  <td></td>
-                  <td>
-                    <button
-                      className="btn btn-sm btn-warning me-2"
-                      onClick={() => navigate(`/employee/edit/${emp.id}`)}
-                    >
-                      Edit
-                    </button>
-
-                    <button
-                      className="btn btn-sm btn-danger"
-                      onClick={() => handleDelete(emp.id!)}
-                    >
-                      Delete
-                    </button>
-                  </td>
+          <div className="table-responsive table-wrapper">
+            <table className="table mb-0">
+              <thead>
+                <tr>
+                  <th onClick={() => handleSort("id")}>ID</th>
+                  <th onClick={() => handleSort("name")}>Name</th>
+                  <th onClick={() => handleSort("email")}>Email</th>
+                  <th onClick={() => handleSort("status")}>Status</th>
+                  <th onClick={() => handleSort("created_at")}>Created</th>
+                  <th>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+
+              <tbody>
+                {employees.map((emp) => (
+                  <tr key={emp.id}>
+                    <td>{emp.id}</td>
+                    <td>{formatFullname(emp, "last_first_middle")}</td>
+                    <td>{emp.email}</td>
+                    <td>
+                      <EmployeeStatus status={emp.status} />
+                    </td>
+                    <td></td>
+                    <td>
+                      <button
+                        className="btn btn-sm btn-primary me-2"
+                        onClick={() => navigate(`/employee/edit/${emp.id}`)}
+                      >
+                        <i className="bi bi-pencil-square"></i>
+                      </button>
+
+                      <button
+                        className="btn btn-sm btn-danger"
+                        onClick={() => handleDelete(emp.id!)}
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           <Pagination
             page={page}

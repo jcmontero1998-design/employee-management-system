@@ -41,10 +41,26 @@ body {
 }
 
 
+.table-wrapper {
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* 🔥 REMOVE bottom borders of last row */
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table thead th {
+  border-top: 0;
+}
+
 .table-container{
   position: relative;
   z-index: 9999;
+  max-width: 100% !important;
 }
+
 
 /* Layout wrapper to push footer down */
 #root {

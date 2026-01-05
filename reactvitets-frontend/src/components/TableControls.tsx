@@ -20,7 +20,7 @@ const TableControls: React.FC<TableControlsProps> = ({
   className = "",
 }) => {
   return (
-    <div className={`d-flex mb-3 ${className}`}>
+    <div className={`d-flex mb-2 ${className}`}>
       <input
         type="text"
         className="form-control me-2"
