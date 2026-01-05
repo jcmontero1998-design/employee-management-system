@@ -36,6 +36,8 @@ class EmployeeController extends ResourceController
                 ->groupEnd();
         }
 
+        $builder->where('status !=', 'onboarding');
+
         // countAllResults(false) keeps the builder state
         $total = $builder->countAllResults(false);
 

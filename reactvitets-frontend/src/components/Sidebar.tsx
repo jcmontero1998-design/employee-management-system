@@ -24,6 +24,7 @@ export default function Sidebar() {
   // Determine if parent should be active based on current path
   const isDashboardActive = location.pathname.startsWith("/dashboard");
   const isEmployeeActive = location.pathname.startsWith("/employee");
+  const isApplicantActive = location.pathname.startsWith("/applicant");
   const isCreateActive = location.pathname.startsWith("/create");
   const isTodoActive = location.pathname.startsWith("/todo");
 
@@ -56,6 +57,18 @@ export default function Sidebar() {
           </NavLink>
         </li>
 
+        {/* Applicant */}
+        <li className={`${isApplicantActive ? "active" : ""}`}>
+          <NavLink to="/applicant">
+            {isClosed 
+              ? <i className={`bi bi-person-vcard-fill ${isApplicantActive ? "active-color" : ""}`}></i>  
+              : <><i className={`bi bi-person-vcard-fill ${isApplicantActive ? "active-color" : ""}`}></i>
+                <span className={`${isApplicantActive ? "active-color" : ""}`}>Applicant</span></>
+            }
+            
+          </NavLink>
+        </li>
+
         {/* Employee */}
         <li className={`${isEmployeeActive ? "active" : ""}`}>
           <NavLink to="/employee">
@@ -67,6 +80,7 @@ export default function Sidebar() {
             
           </NavLink>
         </li>
+
 
         {/* Create */}
         <li className={`main-li ${isCreateActive ? "active" : ""}`}>

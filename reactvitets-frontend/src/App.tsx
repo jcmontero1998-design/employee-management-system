@@ -7,8 +7,10 @@ import MainLayout from "./components/MainLayout";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Invoice from "./pages/Invoice";
-import Employee from "./pages/Employee/IndexPage";
-import EmployeeForm from "./pages/Employee/EmployeeForm";
+import Employee from "./pages/Employee/Index";
+import EmployeeForm from "./pages/Employee/Form";
+import Applicant from "./pages/Applicant/Index";
+import ApplicantForm from "./pages/Applicant/Form";
 
 function App() {
   const { user, ready } = useAuth();
@@ -44,6 +46,34 @@ function App() {
         {/* We nest the Layout inside the Protection */}
         <Route element={<MainLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+
+          {/* Applicant */}
+          <Route
+            path="/applicant"
+            element={
+              <RequirePermission permission="viewApplicant">
+                <Applicant />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="/applicant/create"
+            element={
+              <RequirePermission permission="createApplicant">
+                <ApplicantForm />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="/applicant/edit/:id"
+            element={
+              <RequirePermission permission="updateApplicant">
+                <ApplicantForm />
+              </RequirePermission>
+            }
+          />
+
+          {/* Employee */}
           <Route
             path="/employee"
             element={
@@ -68,6 +98,7 @@ function App() {
               </RequirePermission>
             }
           />
+
           <Route
             path="/invoice"
             element={
