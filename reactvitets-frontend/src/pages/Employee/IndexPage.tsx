@@ -89,7 +89,7 @@ const Employees = () => {
   };
 
   return (
-    <div className="container table-container ps-2 pe-2 ms-0 me-0 mt-2">
+    <>
       <PageHeader
         title="Employee List"
         buttonLabel="+ Add Employee"
@@ -171,7 +171,7 @@ const Employees = () => {
           />
         </>
       )}
-    </div>
+    </>
   );
 };
 

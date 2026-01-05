@@ -11,6 +11,7 @@ import type { Employee } from "../../types/employee";
 import FormSelect from "../../components/FormSelect";
 import { FormDatePicker } from "../../components/FormDatePicker";
 import type { Option } from "../../components/FormSelect";
+import PageHeader from "../../components/PageHeader";
 
 const EmployeeForm = () => {
   const { id } = useParams();
@@ -152,12 +153,13 @@ const EmployeeForm = () => {
   if (loading) return <LoadingPage />;
 
   return (
-    <div className="container-fluid p-2">
+    <>
+     <PageHeader
+        title={isEdit ? "Edit Employee" : "Add Employee"}
+        showButton={false}
+      />
       <div className="card shadow-sm">
-        <div className="card-header bg-white">
-          <h4 className="mb-0">{isEdit ? "Edit Employee" : "Add Employee"}</h4>
-        </div>
-
+       
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="card-body">
             <div className="row g-3 mb-3">
@@ -280,7 +282,7 @@ const EmployeeForm = () => {
           </form>
         </FormProvider>
       </div>
-    </div>
+    </>
   );
 };
 

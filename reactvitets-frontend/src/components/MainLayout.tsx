@@ -9,7 +9,7 @@ const MainLayout = () => {
       <div className="main-div">
         <div
           style={{ flex: 1, padding: "10px 0px 0px 0px" }}
-          className="contend-div"
+          className="container table-container ps-2 pe-2 ms-0 me-0 mt-2"
         >
           {/* all pages must be here */}
           <Outlet />

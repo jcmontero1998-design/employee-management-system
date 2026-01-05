@@ -11,20 +11,25 @@ const PageHeader = ({
   onButtonClick,
   showButton = true,
 }: PageHeaderProps) => {
+  const IsShowControls = showButton;
   return (
     <div className="mb-2">
       <h4 className="mb-4">{title}</h4>
-
-      <div className="row g-3">
-        <div className="col-md-3">
-          {showButton && (
-            <button className="btn btn-primary btn-sm" onClick={onButtonClick}>
-              {buttonLabel}
-            </button>
-          )}
+      {IsShowControls && (
+        <div className="row g-3">
+          <div className="col-md-3">
+            {showButton && (
+              <button
+                className="btn btn-primary btn-sm"
+                onClick={onButtonClick}
+              >
+                {buttonLabel}
+              </button>
+            )}
+          </div>
+          <div className="col-md-3"></div>
         </div>
-        <div className="col-md-3"></div>
-      </div>
+      )}
     </div>
   );
 };
