@@ -3,6 +3,7 @@ import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "react-day-picker/dist/style.css";
 import "./index.css";
+import "./reusable.css";
 import "./styles/DatePicker.css";
 import App from "./App.tsx";
 import { StrictMode } from "react";

@@ -30,16 +30,15 @@ body {
   grid-template-columns: auto 1fr;
 }
 
-.main-div{
+.main-div {
   width: 100%;
   font-size: 13px;
 
-  input, button{
+  input,
+  button {
     font-size: 13px;
   }
-  
 }
-
 
 .table-wrapper {
   border: 1px solid #dee2e6;
@@ -55,12 +54,11 @@ body {
   border-top: 0;
 }
 
-.table-container{
+.table-container {
   position: relative;
   z-index: 9999;
   max-width: 100% !important;
 }
-
 
 /* Layout wrapper to push footer down */
 #root {
@@ -75,12 +73,38 @@ main,
   flex: 1;
 }
 
-.address-div{
-  div.col-md-2{
+.address-div {
+  div.col-md-2 {
     flex-grow: 1;
   }
 }
 
+.table-controls {
+  .css-b62m3t-container {
+    width: 20% !important;
+  }
+}
+
+/* Style month/year dropdowns */
+.react-datepicker__month-select,
+.react-datepicker__year-select {
+  border-radius: 6px;
+  border: 1px solid #c5d4ff;
+  /* soft primary border */
+  padding: 4px 8px;
+  background-color: #f8f9fc;
+  /* soft background */
+  color: #1f2a6d;
+  font-size: 0.875rem;
+}
+
+.react-datepicker__month-select:focus,
+.react-datepicker__year-select:focus {
+  outline: none;
+  border-color: #4c6ef5;
+  /* primary focus */
+  box-shadow: 0 0 0 0.15rem rgba(76, 110, 245, 0.25);
+}
 
 footer {
   position: fixed;

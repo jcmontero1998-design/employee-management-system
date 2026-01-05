@@ -1,0 +1,7 @@
+.w-20 {
+    width: 20% !important;
+    /* !important ensures it overrides Bootstrap defaults */
+}
+.w-80{
+    width: 80% !important;
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import Select from "react-select";
 
 interface TableControlsProps {
   search: string;
@@ -10,6 +11,11 @@ interface TableControlsProps {
   className?: string;
 }
 
+interface Option {
+  value: number;
+  label: string;
+}
+
 const TableControls: React.FC<TableControlsProps> = ({
   search,
   perPage,
@@ -19,27 +25,28 @@ const TableControls: React.FC<TableControlsProps> = ({
   placeholder = "Search...",
   className = "",
 }) => {
+  const perPageOptionsFormatted: Option[] = perPageOptions.map((n) => ({
+    value: n,
+    label: `${n} entries`,
+  }));
+
   return (
-    <div className={`d-flex mb-2 ${className}`}>
+    <div className={`d-flex mb-2 ${className} table-controls`}>
       <input
         type="text"
-        className="form-control me-2"
+        className="form-control me-2 w-80"
         placeholder={placeholder}
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
       />
 
-      <select
-        className="form-select w-auto"
-        value={perPage}
-        onChange={(e) => onPerPageChange(Number(e.target.value))}
-      >
-        {perPageOptions.map((n) => (
-          <option key={n} value={n}>
-            {n} / page
-          </option>
-        ))}
-      </select>
+      <Select
+        value={perPageOptionsFormatted.find((o) => o.value === perPage)}
+        options={perPageOptionsFormatted}
+        onChange={(option) => option && onPerPageChange(option.value)}
+        classNamePrefix="per-page w-20"
+        isSearchable={false}
+      />
     </div>
   );
 };
