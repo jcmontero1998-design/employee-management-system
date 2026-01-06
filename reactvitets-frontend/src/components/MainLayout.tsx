@@ -1,10 +1,14 @@
 import Sidebar from "./Sidebar";
 import { Outlet } from "react-router-dom";
 import Footer from "./Footer";
+import { LoadingOverlay } from "./LoadingOverlay";
 
 const MainLayout = () => {
   return (
-    <div style={{ display: "flex" }}>
+    <>
+     <LoadingOverlay />
+      <div style={{ display: "flex" }}>
+      
       <Sidebar />
       <div className="main-div">
         <div
@@ -17,7 +21,8 @@ const MainLayout = () => {
 
         <Footer />
       </div>
-    </div>
+    </div></>
+   
   );
 };
 

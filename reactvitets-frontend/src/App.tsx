@@ -13,17 +13,9 @@ import Applicant from "./pages/Applicant/Index";
 import ApplicantForm from "./pages/Applicant/Form";
 
 function App() {
-  const { user, ready } = useAuth();
-
-  // If we haven't checked for cookies yet, show nothing (or a spinner)
-  if (!ready) {
-    return (
-      <div className="spinner-container">
-        <div className="spinner"></div>
-      </div>
-    );
-  }
-
+  const { user } = useAuth();
+ 
+  
   return (
     <Routes>
       {/* 1. The Root Redirect Logic */}

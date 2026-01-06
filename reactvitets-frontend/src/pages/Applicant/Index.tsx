@@ -95,7 +95,6 @@ const Employees = () => {
         buttonLabel="Add Applicant"
         buttonType="add"
         onButtonClick={handleAdd}
-        
       />
 
       <TableControls

@@ -80,8 +80,11 @@ main,
 }
 
 .table-controls {
+  input {
+    width: 300px !important;
+  }
   .css-b62m3t-container {
-    width: 20% !important;
+    width: 130px !important;
   }
 }
 
@@ -119,6 +122,10 @@ footer {
   /* Modern standard */
   padding-top: 10px !important;
   padding-bottom: 10px !important;
+}
+
+.modal{
+  z-index: 9999 !important;
 }
 
 /* 1. The Backdrop (Fade in) */

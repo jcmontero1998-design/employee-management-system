@@ -1,6 +1,5 @@
 import React from "react";
 import Select from "react-select";
-
 interface TableControlsProps {
   search: string;
   perPage: number;
@@ -31,10 +30,12 @@ const TableControls: React.FC<TableControlsProps> = ({
   }));
 
   return (
-    <div className={`d-flex mb-2 ${className} table-controls`}>
+    <div
+      className={`d-flex justify-content-between mb-2 ${className} table-controls`}
+    >
       <input
         type="text"
-        className="form-control me-2 w-80"
+        className="form-control me-2"
         placeholder={placeholder}
         value={search}
         onChange={(e) => onSearchChange(e.target.value)}
@@ -44,9 +45,10 @@ const TableControls: React.FC<TableControlsProps> = ({
         value={perPageOptionsFormatted.find((o) => o.value === perPage)}
         options={perPageOptionsFormatted}
         onChange={(option) => option && onPerPageChange(option.value)}
-        classNamePrefix="per-page w-20"
+        classNamePrefix="per-page"
         isSearchable={false}
       />
+
     </div>
   );
 };
