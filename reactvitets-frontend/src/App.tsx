@@ -11,6 +11,7 @@ import Employee from "./pages/Employee/Index";
 import EmployeeForm from "./pages/Employee/Form";
 import Applicant from "./pages/Applicant/Index";
 import ApplicantForm from "./pages/Applicant/Form";
+import Department from "./pages/Department";
 
 function App() {
   const { user } = useAuth();
@@ -87,6 +88,16 @@ function App() {
             element={
               <RequirePermission permission="updateEmployee">
                 <EmployeeForm />
+              </RequirePermission>
+            }
+          />
+
+          {/* Department */}
+          <Route
+            path="/department"
+            element={
+              <RequirePermission permission="viewDepartment">
+                <Department />
               </RequirePermission>
             }
           />

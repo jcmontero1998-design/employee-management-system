@@ -65,6 +65,11 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
         'filter'     => 'auth'
     ]);
 
+    $routes->resource('department', [
+        'controller' => 'DepartmentController',
+        'filter'     => 'auth'
+    ]);
+
 
     // Invoice routes with permission checks
     /* $routes->get('invoice', 'InvoiceController::index', [

@@ -8,10 +8,7 @@ import Pagination from "../../components/Pagination";
 import TableControls from "../../components/TableControls";
 import LoadingPage from "../../components/LoadingPage";
 import PageHeader from "../../components/PageHeader";
-interface Sort {
-  field: string;
-  order: "ASC" | "DESC";
-}
+import type { Sort } from "../../types/sort";
 
 const Employees = () => {
   const [employees, setEmployees] = useState<Employee[]>([]);

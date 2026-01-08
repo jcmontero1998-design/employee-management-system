@@ -3,7 +3,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import "../styles/sidebar.css";
 import smallLogo from "../assets/images/react.svg";
 
-type SubMenuKey = "create" | "todo" | null;
+type SubMenuKey = "create" | "todo" | "admintable" | null;
 
 export default function Sidebar() {
   const [isClosed, setIsClosed] = useState(false);
@@ -25,7 +25,7 @@ export default function Sidebar() {
   const isDashboardActive = location.pathname.startsWith("/dashboard");
   const isEmployeeActive = location.pathname.startsWith("/employee");
   const isApplicantActive = location.pathname.startsWith("/applicant");
-  const isCreateActive = location.pathname.startsWith("/create");
+  const isAdminTable = location.pathname.startsWith("/admintable");
   const isTodoActive = location.pathname.startsWith("/todo");
 
   return (
@@ -82,44 +82,36 @@ export default function Sidebar() {
         </li>
 
 
-        {/* Create */}
-        <li className={`main-li ${isCreateActive ? "active" : ""}`}>
+        {/* Admin Table */}
+        <li className={`main-li ${isAdminTable ? "active" : ""}`}>
           <button
-            className={`dropdown-btn ${openSubMenu === "create" ? "rotate" : ""}`}
-            onClick={() => toggleSubMenu("create")}
+            className={`dropdown-btn ${openSubMenu === "admintable" ? "rotate" : ""}`}
+            onClick={() => toggleSubMenu("admintable")}
           >
             {isClosed 
-              ? <i className={`bi bi-people-fill ${isCreateActive ? "active-color" : ""}`}></i>
-              : <><i className={`bi bi-people-fill ${isCreateActive ? "active-color" : ""}`}></i>
-              <span className={`${isCreateActive ? "active-color" : ""}`}>Create</span>
-              <i className={`bi bi-chevron-down fs-6 ${openSubMenu === "create" ? "open" : ""} ${isCreateActive ? "active-color" : ""}`}></i></>
+              ? <i className={`bi bi-people-fill ${isAdminTable ? "active-color" : ""}`}></i>
+              : <><i className={`bi bi-people-fill ${isAdminTable ? "active-color" : ""}`}></i>
+              <span className={`${isAdminTable ? "active-color" : ""}`}>Admin Table</span>
+              <i className={`bi bi-chevron-down fs-6 ${openSubMenu === "admintable" ? "open" : ""} ${isAdminTable ? "active-color" : ""}`}></i></>
             }
           </button>
 
-          <ul className={`sub-menu ${openSubMenu === "create" ? "show" : ""}`}>
+          <ul className={`sub-menu ${openSubMenu === "admintable" ? "show" : ""}`}>
             <div>
               <li>
                 <NavLink
-                  to="/invoice"
+                  to="/department"
                   className={({ isActive }) => (isActive ? "sub-active" : "")}
                 >
-                  Folder
+                  Department
                 </NavLink>
               </li>
               <li>
                 <NavLink
-                  to="/create/document"
+                  to="/position"
                   className={({ isActive }) => (isActive ? "sub-active" : "")}
                 >
-                  Document
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/create/project"
-                  className={({ isActive }) => (isActive ? "sub-active" : "")}
-                >
-                  Project
+                  Position
                 </NavLink>
               </li>
             </div>
