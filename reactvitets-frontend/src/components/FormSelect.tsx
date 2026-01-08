@@ -1,5 +1,10 @@
 import { Controller } from "react-hook-form";
-import type { Control, FieldValues, Path, RegisterOptions } from "react-hook-form";
+import type {
+  Control,
+  FieldValues,
+  Path,
+  RegisterOptions,
+} from "react-hook-form";
 import Select from "react-select";
 import type { SingleValue } from "react-select";
 
@@ -8,7 +13,10 @@ export interface Option<T = string | number> {
   label: string;
 }
 
-interface FormSelectProps<TFormValues extends FieldValues, TValue = string | number> {
+interface FormSelectProps<
+  TFormValues extends FieldValues,
+  TValue = string | number
+> {
   name: Path<TFormValues>;
   label?: string;
   control: Control<TFormValues>;
@@ -19,6 +27,7 @@ interface FormSelectProps<TFormValues extends FieldValues, TValue = string | num
     "setValueAs" | "disabled" | "valueAsNumber" | "valueAsDate"
   >;
   isClearable?: boolean;
+  disabled?: boolean;
 }
 
 const FormSelect = <TFormValues extends FieldValues, TValue = string | number>({
@@ -29,6 +38,7 @@ const FormSelect = <TFormValues extends FieldValues, TValue = string | number>({
   placeholder = "Select...",
   rules = {},
   isClearable = true,
+  disabled = false,
 }: FormSelectProps<TFormValues, TValue>) => {
   return (
     <div className="mb-3">
@@ -41,11 +51,12 @@ const FormSelect = <TFormValues extends FieldValues, TValue = string | number>({
           <>
             <Select<Option<TValue>, false>
               options={options}
+              isDisabled={disabled}
               placeholder={placeholder}
               isClearable={isClearable}
-              value={options.find(opt => opt.value === field.value) || null}
+              value={options.find((opt) => opt.value === field.value) || null}
               onChange={(option: SingleValue<Option<TValue>>) =>
-                field.onChange(option?.value ?? ("" as TValue))
+                field.onChange(option?.value ?? (null as unknown as TValue))
               }
             />
             {fieldState.error && (

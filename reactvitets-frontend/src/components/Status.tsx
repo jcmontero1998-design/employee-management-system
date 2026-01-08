@@ -6,7 +6,7 @@ interface StatusProps {
 }
 
 const statusColors: Record<string, string> = {
-  active: "bg-success",
+  active: "bg-primary",
   inactive: "bg-danger",
 };
 

@@ -25,7 +25,7 @@ export default function Sidebar() {
   const isDashboardActive = location.pathname.startsWith("/dashboard");
   const isEmployeeActive = location.pathname.startsWith("/employee");
   const isApplicantActive = location.pathname.startsWith("/applicant");
-  const isAdminTable = location.pathname.startsWith("/admintable");
+  const isAdminTable = location.pathname.startsWith("/department") || location.pathname.startsWith("/position");
   const isTodoActive = location.pathname.startsWith("/todo");
 
   return (
@@ -96,7 +96,7 @@ export default function Sidebar() {
             }
           </button>
 
-          <ul className={`sub-menu ${openSubMenu === "admintable" ? "show" : ""}`}>
+          <ul className={`sub-menu ${isAdminTable || openSubMenu === "admintable" ? "show" : ""}`}>
             <div>
               <li>
                 <NavLink

@@ -251,7 +251,7 @@ const Departments = () => {
                 <tr>
                   <th onClick={() => handleSort("name")}>Name</th>
                   <th onClick={() => handleSort("status")}>Status</th>
-                  <th>Actions</th>
+                  <th className="text-end pe-3">Actions</th>
                 </tr>
               </thead>
 
@@ -262,7 +262,7 @@ const Departments = () => {
                     <td>
                       <Status status={value.status} />
                     </td>
-                    <td>
+                    <td className="text-end pe-3">
                       <button
                         className="btn btn-sm btn-primary me-2"
                         onClick={() => openEditModal(value)}

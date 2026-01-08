@@ -131,7 +131,7 @@ const Employees = () => {
                   <th onClick={() => handleSort("email")}>Email</th>
                   <th onClick={() => handleSort("status")}>Status</th>
                   <th onClick={() => handleSort("created_at")}>Created</th>
-                  <th>Actions</th>
+                  <th className="text-end pe-3">Actions</th>
                 </tr>
               </thead>
 
@@ -145,7 +145,7 @@ const Employees = () => {
                       <EmployeeStatus status={emp.status} />
                     </td>
                     <td></td>
-                    <td>
+                    <td className="text-end pe-3">
                       <button
                         className="btn btn-sm btn-primary me-2"
                         onClick={() => navigate(`/employee/edit/${emp.id}`)}

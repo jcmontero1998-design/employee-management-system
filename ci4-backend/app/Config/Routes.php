@@ -69,6 +69,10 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
         'controller' => 'DepartmentController',
         'filter'     => 'auth'
     ]);
+    $routes->resource('position', [
+        'controller' => 'PositionController',
+        'filter'     => 'auth'
+    ]);
 
 
     // Invoice routes with permission checks
