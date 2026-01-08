@@ -38,6 +38,11 @@ body {
   button {
     font-size: 13px;
   }
+
+  .table-container{
+    min-height: 98vh !important;
+  }
+
 }
 
 .table-wrapper {
@@ -170,4 +175,21 @@ footer {
 
 .modal.custom-fade.visible .modal-dialog {
   transform: translateY(0);
+}
+
+
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  /* top right bottom left = 0 */
+  background: rgba(255, 255, 255, 0.65);
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-box {
+  text-align: center;
 }

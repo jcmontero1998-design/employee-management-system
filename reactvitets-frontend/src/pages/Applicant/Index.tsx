@@ -29,8 +29,12 @@ const Employees = () => {
   const abortControllerRef = useRef<AbortController | null>(null);
   const navigate = useNavigate();
 
-  const fetchData = useCallback(() => {
+  const triggerLoading = () => {
     setLoading(true);
+    setInitialLoad(false);
+  };
+
+  const fetchData = useCallback(() => {
     setError(null);
 
     if (abortControllerRef.current) {
@@ -105,6 +109,7 @@ const Employees = () => {
           setPage(1);
         }}
         onPerPageChange={(value) => {
+          triggerLoading();
           setPerPage(value);
           setPage(1);
         }}
@@ -123,11 +128,10 @@ const Employees = () => {
             <table className="table mb-0">
               <thead>
                 <tr>
-                  <th onClick={() => handleSort("id")}>ID</th>
-                  <th onClick={() => handleSort("name")}>Name</th>
+                  <th onClick={() => handleSort("name")}>Employee</th>
                   <th onClick={() => handleSort("email")}>Email</th>
+                  <th onClick={() => handleSort("status")}>Contact</th>
                   <th onClick={() => handleSort("status")}>Status</th>
-                  <th onClick={() => handleSort("created_at")}>Created</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -135,19 +139,18 @@ const Employees = () => {
               <tbody>
                 {applicant.map((emp) => (
                   <tr key={emp.id}>
-                    <td>{emp.id}</td>
                     <td>{formatFullname(emp, "last_first_middle")}</td>
                     <td>{emp.email}</td>
+                    <td>{emp.contact}</td>
                     <td>
                       <EmployeeStatus status={emp.status} />
                     </td>
-                    <td></td>
                     <td>
                       <button
                         className="btn btn-sm btn-primary me-2"
                         onClick={() => navigate(`/applicant/edit/${emp.id}`)}
                       >
-                       <i className="bi bi-pencil-fill"></i>
+                        <i className="bi bi-pencil-fill"></i>
                       </button>
 
                       <button
@@ -167,7 +170,10 @@ const Employees = () => {
             page={page}
             total={total}
             perPage={perPage}
-            onPageChange={(p) => setPage(p)}
+            onPageChange={(p) => {
+              triggerLoading();
+              setPage(p);
+            }}
             className="mt-3"
           />
         </>

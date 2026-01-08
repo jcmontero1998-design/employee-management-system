@@ -29,8 +29,12 @@ const Employees = () => {
   const abortControllerRef = useRef<AbortController | null>(null);
   const navigate = useNavigate();
 
-  const fetchData = useCallback(() => {
+  const triggerLoading = () => {
     setLoading(true);
+    setInitialLoad(false);
+  };
+
+  const fetchData = useCallback(() => {
     setError(null);
 
     if (abortControllerRef.current) {
@@ -95,7 +99,7 @@ const Employees = () => {
         buttonLabel="Add Employee"
         buttonType="add"
         onButtonClick={handleAdd}
-        
+        showButton={false}
       />
 
       <TableControls
@@ -106,6 +110,7 @@ const Employees = () => {
           setPage(1);
         }}
         onPerPageChange={(value) => {
+          triggerLoading();
           setPerPage(value);
           setPage(1);
         }}
@@ -148,7 +153,7 @@ const Employees = () => {
                         className="btn btn-sm btn-primary me-2"
                         onClick={() => navigate(`/employee/edit/${emp.id}`)}
                       >
-                       <i className="bi bi-pencil-fill"></i>
+                        <i className="bi bi-pencil-fill"></i>
                       </button>
 
                       <button
@@ -168,7 +173,10 @@ const Employees = () => {
             page={page}
             total={total}
             perPage={perPage}
-            onPageChange={(p) => setPage(p)}
+            onPageChange={(p) => {
+              triggerLoading();
+              setPage(p);
+            }}
             className="mt-3"
           />
         </>

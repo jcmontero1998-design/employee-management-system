@@ -6,12 +6,10 @@ import "react-datepicker/dist/react-datepicker.css";
 
 import api from "../../api";
 import LoadingPage from "../../components/LoadingPage";
-import FormAddress from "../../components/FormAddress";
 import type { Employee } from "../../types/employee";
-import FormSelect from "../../components/FormSelect";
-import { FormDatePicker } from "../../components/FormDatePicker";
-import type { Option } from "../../components/FormSelect";
 import PageHeader from "../../components/PageHeader";
+import Tabs from "../../components/Employee/Tabs";
+import PersonalDataTab from "../../components/Employee/PersonalData";
 
 const EmployeeForm = () => {
   const { id } = useParams();
@@ -20,6 +18,7 @@ const EmployeeForm = () => {
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [activeTab, setActiveTab] = useState("pd");
 
   // =========================
   // React Hook Form
@@ -47,26 +46,9 @@ const EmployeeForm = () => {
     },
   });
 
-  const { handleSubmit, reset, register, control } = methods;
+  const { handleSubmit, reset } = methods;
 
-  interface FormSelectAcceptableValues {
-    gender: "male" | "female" | "other";
-    civilStatus: "married" | "widowed" | "single";
-    //departmentId: number;
-  }
-
-  const genderOptions: Option<FormSelectAcceptableValues["gender"]>[] = [
-    { value: "male", label: "Male" },
-    { value: "female", label: "Female" },
-    { value: "other", label: "Other" },
-  ];
-  const civilStatusOptions: Option<
-    FormSelectAcceptableValues["civilStatus"]
-  >[] = [
-    { value: "single", label: "Single" },
-    { value: "married", label: "Married" },
-    { value: "widowed", label: "Widowed" },
-  ];
+ 
 
   // =========================
   // Load data for EDIT
@@ -154,117 +136,21 @@ const EmployeeForm = () => {
 
   return (
     <>
-     <PageHeader
+      <PageHeader
         title={isEdit ? "Edit Employee" : "Add Employee"}
         showButton={false}
       />
+
       <div className="card shadow-sm">
-       
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="card-body">
-            <div className="row g-3 mb-3">
-              <div className="col-md-3">
-                <label className="form-label fw-bold">Last Name</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("lastname", { required: true })}
-                />
-              </div>
+            {/* TABS */}
+            <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
 
-              <div className="col-md-3">
-                <label className="form-label fw-bold">First Name</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("firstname", { required: true })}
-                />
-              </div>
-
-              <div className="col-md-3">
-                <label className="form-label fw-bold">Middle Name</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("middlename")}
-                />
-              </div>
-
-              <div className="col-md-3">
-                <label className="form-label fw-bold">Extension</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("extension")}
-                />
-              </div>
-            </div>
-
-            <FormAddress />
-
-            <div className="row g-3">
-              <div className="col-md-3">
-                <FormSelect<Employee, FormSelectAcceptableValues["gender"]>
-                  name="gender"
-                  label="Gender"
-                  control={control}
-                  options={genderOptions}
-                  rules={{ required: "Gender is required" }}
-                />
-              </div>
-
-              <div className="col-md-3">
-                <FormDatePicker
-                  name="birthdate"
-                  control={control}
-                  label="Birthdate"
-                  required
-                />
-              </div>
-              <div className="col-md-5">
-                <label className="form-label fw-bold">Birthplace</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("birthplace", { required: true })}
-                />
-              </div>
-            </div>
-            <div className="row g-3">
-              <div className="col-md-3">
-                <FormSelect<Employee, FormSelectAcceptableValues["civilStatus"]>
-                  name="civil_status"
-                  label="Civil Status"
-                  control={control}
-                  options={civilStatusOptions}
-                  rules={{ required: "Civil Status is required" }}
-                />
-              </div>
-              <div className="col-md-3">
-                <label className="form-label fw-bold">Contact</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  type="text"
-                  {...register("contact", { required: true })}
-                />
-              </div>
-              <div className="col-md-5">
-                <label className="form-label fw-bold">Email</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  type="email"
-                  {...register("email", {
-                    required: "Email is required",
-                    pattern: {
-                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                      message: "Invalid email address",
-                    },
-                  })}
-                />
-              </div>
-            </div>
+            {/* TAB CONTENT */}
+            {activeTab === "pd" && <PersonalDataTab />}
+            {/*  {activeTab === "eb" && <EmploymentBackgroundTab />}
+    {activeTab === "wd" && <WorkDetailsTab />} */}
 
             {/* ACTIONS */}
             <div className="mt-4">
