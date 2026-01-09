@@ -13,6 +13,16 @@
   text-wrap: nowrap;
   font-size: 13px;
 
+  li.active{
+    background-color: #dfe3ee;
+    button{
+      background-color: #dfe3ee;
+    }
+    ul.sub-menu{
+      background-color: #f7f7f7;
+    }
+  }
+
   ul li button {
     .bi-chevron-left {
       display: inline-block;

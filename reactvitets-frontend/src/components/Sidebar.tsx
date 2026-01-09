@@ -85,14 +85,14 @@ export default function Sidebar() {
         {/* Admin Table */}
         <li className={`main-li ${isAdminTable ? "active" : ""}`}>
           <button
-            className={`dropdown-btn ${openSubMenu === "admintable" ? "rotate" : ""}`}
+            className={`dropdown-btn ${isAdminTable || openSubMenu === "admintable" ? "rotate" : ""}`}
             onClick={() => toggleSubMenu("admintable")}
           >
             {isClosed 
               ? <i className={`bi bi-people-fill ${isAdminTable ? "active-color" : ""}`}></i>
               : <><i className={`bi bi-people-fill ${isAdminTable ? "active-color" : ""}`}></i>
               <span className={`${isAdminTable ? "active-color" : ""}`}>Admin Table</span>
-              <i className={`bi bi-chevron-down fs-6 ${openSubMenu === "admintable" ? "open" : ""} ${isAdminTable ? "active-color" : ""}`}></i></>
+              <i className={`bi bi-chevron-down fs-6 ${isAdminTable || openSubMenu === "admintable" ? "open" : ""} ${isAdminTable ? "active-color" : ""}`}></i></>
             }
           </button>
 

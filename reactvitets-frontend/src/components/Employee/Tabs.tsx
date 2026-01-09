@@ -24,8 +24,8 @@ export default function Tabs({
       <li className="nav-item">
         <button
           type="button"
-          className={`nav-link ${activeTab === "eb" ? "active" : ""}`}
-          onClick={() => setActiveTab("eb")}
+          className={`nav-link ${activeTab === "wd" ? "active" : ""}`}
+          onClick={() => setActiveTab("wd")}
         >
           Work Details
         </button>

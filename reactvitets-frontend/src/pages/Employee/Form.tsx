@@ -10,6 +10,8 @@ import type { Employee } from "../../types/employee";
 import PageHeader from "../../components/PageHeader";
 import Tabs from "../../components/Employee/Tabs";
 import PersonalDataTab from "../../components/Employee/PersonalData";
+import WorkDetailsTab from "../../components/Employee/WokDetails";
+import SavingModal from "../../components/SavingModal";
 
 const EmployeeForm = () => {
   const { id } = useParams();
@@ -43,12 +45,12 @@ const EmployeeForm = () => {
       birthplace: "",
       civil_status: "single",
       contact: "",
+      department_id: null,
+      position_id: null,
     },
   });
 
   const { handleSubmit, reset } = methods;
-
- 
 
   // =========================
   // Load data for EDIT
@@ -61,25 +63,40 @@ const EmployeeForm = () => {
       .get(`/employees/${id}`)
       .then((res) => {
         const userData: Employee = res.data;
+        const normalizedData: Employee = {
+          ...userData,
+          department_id: userData.department_id
+            ? Number(userData.department_id)
+            : null,
+          position_id: userData.position_id
+            ? Number(userData.position_id)
+            : null,
+        };
         reset({
-          firstname: userData.firstname ?? "",
-          middlename: userData.middlename ?? "",
-          lastname: userData.lastname ?? "",
-          extension: userData.extension ?? "",
-          email: userData.email ?? "",
-          status: userData.status ?? "onboarding",
-          address: userData.address ?? {
+          firstname: normalizedData.firstname ?? "",
+          middlename: normalizedData.middlename ?? "",
+          lastname: normalizedData.lastname ?? "",
+          extension: normalizedData.extension ?? "",
+          email: normalizedData.email ?? "",
+          status: normalizedData.status ?? "onboarding",
+          address: normalizedData.address ?? {
             street: "",
             province: "",
             municipality: "",
             barangay: "",
             zipcode: "",
           },
-          gender: userData.gender ?? "male",
-          birthdate: userData.birthdate ?? "",
-          birthplace: userData.birthplace ?? "",
-          civil_status: userData.civil_status ?? "",
-          contact: userData.contact ?? "",
+          gender: normalizedData.gender ?? "male",
+          birthdate: normalizedData.birthdate ?? "",
+          birthplace: normalizedData.birthplace ?? "",
+          civil_status: normalizedData.civil_status ?? "",
+          contact: normalizedData.contact ?? "",
+          department_id: normalizedData.department_id
+            ? Number(normalizedData.department_id)
+            : null,
+          position_id: normalizedData.position_id
+            ? Number(normalizedData.position_id)
+            : null,
         });
       })
       .catch((err) => {
@@ -126,13 +143,15 @@ const EmployeeForm = () => {
           headers: { "Content-Type": "application/json" },
         });
       }
-      navigate("/employee");
+      navigate(`/employee/edit/${id}`);
     } finally {
       setSaving(false);
     }
   };
 
   if (loading) return <LoadingPage />;
+
+  if (saving) return <SavingModal show={saving} message="Saving employee..." />;
 
   return (
     <>
@@ -149,6 +168,7 @@ const EmployeeForm = () => {
 
             {/* TAB CONTENT */}
             {activeTab === "pd" && <PersonalDataTab />}
+            {activeTab === "wd" && <WorkDetailsTab />}
             {/*  {activeTab === "eb" && <EmploymentBackgroundTab />}
     {activeTab === "wd" && <WorkDetailsTab />} */}
 

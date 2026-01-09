@@ -12,6 +12,8 @@ import FormSelect from "../../components/FormSelect";
 import { FormDatePicker } from "../../components/FormDatePicker";
 import type { Option } from "../../components/FormSelect";
 import PageHeader from "../../components/PageHeader";
+import SavingModal from "../../components/SavingModal";
+import FormInput from "../../components/FormInput";
 
 const EmployeeForm = () => {
   const { id } = useParams();
@@ -151,13 +153,15 @@ const EmployeeForm = () => {
           headers: { "Content-Type": "application/json" },
         });
       }
-      navigate("/applicant");
+      navigate(`/applicant/edit/${id}`);
     } finally {
       setSaving(false);
     }
   };
 
   if (loading) return <LoadingPage />;
+  if (saving)
+    return <SavingModal show={saving} message="Saving applicant..." />;
 
   return (
     <>
@@ -170,38 +174,32 @@ const EmployeeForm = () => {
           <form onSubmit={handleSubmit(onSubmit)} className="card-body">
             <div className="row g-3 mb-3">
               <div className="col-md-3">
-                <label className="form-label fw-bold">Last Name</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("lastname", { required: true })}
+                <FormInput<Employee>
+                  name="lastname"
+                  label="Last Name"
+                  required="Lastname is required"
                 />
               </div>
 
               <div className="col-md-3">
-                <label className="form-label fw-bold">First Name</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("firstname", { required: true })}
+                <FormInput<Employee>
+                  name="firstname"
+                  label="First Name"
+                  required="Firstname is required"
                 />
               </div>
 
               <div className="col-md-3">
-                <label className="form-label fw-bold">Middle Name</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("middlename")}
+                <FormInput<Employee>
+                  name="middlename"
+                  label="Middle Name"
                 />
               </div>
 
               <div className="col-md-3">
-                <label className="form-label fw-bold">Extension</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("extension")}
+                <FormInput<Employee>
+                  name="extension"
+                  label="Extension"
                 />
               </div>
             </div>

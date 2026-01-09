@@ -20,6 +20,8 @@ class EmployeeModel extends Model
         'civil_status',
         'contact',
         'email',
+        'department_id',
+        'position_id',
         'status'
     ];
 

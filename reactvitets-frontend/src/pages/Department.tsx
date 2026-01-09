@@ -1,6 +1,6 @@
 import api from "../api";
 import { useEffect, useState, useCallback, useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, FormProvider } from "react-hook-form";
 import type { Department } from "../types/department";
 import type { Sort } from "../types/sort";
 import Pagination from "../components/Pagination";
@@ -10,6 +10,7 @@ import PageHeader from "../components/PageHeader";
 import Status from "../components/Status";
 import type { Option } from "../components/FormSelect";
 import FormSelect from "../components/FormSelect";
+import FormInput from "../components/FormInput";
 
 type DepartmentForm = {
   name: string;
@@ -22,6 +23,17 @@ const Departments = () => {
   const [error, setError] = useState<string | null>(null);
   const [initialLoad, setInitialLoad] = useState(true);
 
+  // Central React Hook Form instance for modal
+  const methods = useForm<DepartmentForm>({
+    mode: "onTouched", // errors appear on blur
+    defaultValues: {
+      name: "",
+      status: "active",
+    },
+  });
+
+  const { control, handleSubmit, reset } = methods;
+
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(10);
   const [search, setSearch] = useState("");
@@ -30,9 +42,8 @@ const Departments = () => {
   const [sort, setSort] = useState<Sort>({ field: "id", order: "ASC" });
 
   /* modal state */
-  const [modalShow, setModalShow] = useState(false); // Controls whether modal is mounted
-  const [modalVisible, setModalVisible] = useState(false); // Controls CSS animation
-
+  const [modalShow, setModalShow] = useState(false);
+  const [modalVisible, setModalVisible] = useState(false);
   const [editingDepartment, setEditingDepartment] = useState<Department | null>(
     null
   );
@@ -50,14 +61,6 @@ const Departments = () => {
     { value: "active", label: "Active" },
     { value: "inactive", label: "Inactive" },
   ];
-
-  /* React Hook Form */
-  const { control, register, handleSubmit, reset } = useForm<DepartmentForm>({
-    defaultValues: {
-      name: "",
-      status: "active",
-    },
-  });
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -120,23 +123,21 @@ const Departments = () => {
     setEditingDepartment(null);
     reset({ name: "", status: "active" });
     setModalError(null);
-
-    setModalShow(true); // mount modal
-    setTimeout(() => setModalVisible(true), 10); // trigger fade-in
+    setModalShow(true);
+    setTimeout(() => setModalVisible(true), 10);
   };
 
   const openEditModal = (dept: Department) => {
     setEditingDepartment(dept);
     reset({ name: dept.name, status: dept.status as "active" | "inactive" });
     setModalError(null);
-
     setModalShow(true);
     setTimeout(() => setModalVisible(true), 10);
   };
 
   const closeModal = () => {
-    setModalVisible(false); // start fade-out
-    setTimeout(() => setModalShow(false), 300); // remove from DOM after animation
+    setModalVisible(false);
+    setTimeout(() => setModalShow(false), 300);
   };
 
   /* Save department */
@@ -151,22 +152,21 @@ const Departments = () => {
       } else {
         await api.post("/department", data);
       }
-      setModalShow(false);
+      setModalShow(false); // close modal after save
       fetchData();
     } catch (err: unknown) {
       console.error(err);
-
-      if (err instanceof Error) {
-        setModalError(err.message);
-      } else {
-        setModalError("Failed to save department. Please try again.");
-      }
+      setModalError(
+        err instanceof Error
+          ? err.message
+          : "Failed to save department. Please try again."
+      );
     } finally {
       setModalSaving(false);
     }
   };
 
-  /* Delete */
+  /* Delete modal logic */
   const openDeleteModal = (dept: Department) => {
     setDeletingDepartment(dept);
     setDeleteModalShow(true);
@@ -180,7 +180,6 @@ const Departments = () => {
 
   const handleDeleteConfirm = async () => {
     if (!deletingDepartment) return;
-
     setDeleteSaving(true);
     try {
       await api.delete(`/delete/${deletingDepartment.id}`);
@@ -194,23 +193,18 @@ const Departments = () => {
     }
   };
 
-
   useEffect(() => {
     if (modalShow) {
-      const timer = setTimeout(() => setModalVisible(true), 10); // small delay
+      const timer = setTimeout(() => setModalVisible(true), 10);
       return () => clearTimeout(timer);
-    } else {
-      setModalVisible(false);
-    }
+    } else setModalVisible(false);
   }, [modalShow]);
 
   useEffect(() => {
     if (deleteModalShow) {
       const timer = setTimeout(() => setDeleteModalVisible(true), 10);
       return () => clearTimeout(timer);
-    } else {
-      setDeleteModalVisible(false);
-    }
+    } else setDeleteModalVisible(false);
   }, [deleteModalShow]);
 
   return (
@@ -244,44 +238,40 @@ const Departments = () => {
       ) : departments.length === 0 ? (
         <p className="text-center">No department found</p>
       ) : (
-        <>
-          <div className="table-responsive table-wrapper">
-            <table className="table mb-0">
-              <thead>
-                <tr>
-                  <th onClick={() => handleSort("name")}>Name</th>
-                  <th onClick={() => handleSort("status")}>Status</th>
-                  <th className="text-end pe-3">Actions</th>
+        <div className="table-responsive table-wrapper">
+          <table className="table mb-0">
+            <thead>
+              <tr>
+                <th onClick={() => handleSort("name")}>Name</th>
+                <th onClick={() => handleSort("status")}>Status</th>
+                <th className="text-end pe-3">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {departments.map((dept) => (
+                <tr key={dept.id}>
+                  <td>{dept.name}</td>
+                  <td>
+                    <Status status={dept.status} />
+                  </td>
+                  <td className="text-end pe-3">
+                    <button
+                      className="btn btn-sm btn-primary me-2"
+                      onClick={() => openEditModal(dept)}
+                    >
+                      <i className="bi bi-pencil-fill"></i>
+                    </button>
+                    <button
+                      className="btn btn-sm btn-danger"
+                      onClick={() => openDeleteModal(dept)}
+                    >
+                      <i className="bi bi-trash-fill"></i>
+                    </button>
+                  </td>
                 </tr>
-              </thead>
-
-              <tbody>
-                {departments.map((value) => (
-                  <tr key={value.id}>
-                    <td>{value.name}</td>
-                    <td>
-                      <Status status={value.status} />
-                    </td>
-                    <td className="text-end pe-3">
-                      <button
-                        className="btn btn-sm btn-primary me-2"
-                        onClick={() => openEditModal(value)}
-                      >
-                        <i className="bi bi-pencil-fill"></i>
-                      </button>
-                      <button
-                        className="btn btn-sm btn-danger"
-                        onClick={() => openDeleteModal(value)}
-                      >
-                        <i className="bi bi-trash-fill"></i>
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
+              ))}
+            </tbody>
+          </table>
           <Pagination
             page={page}
             total={total}
@@ -292,7 +282,7 @@ const Departments = () => {
             }}
             className="mt-3"
           />
-        </>
+        </div>
       )}
 
       {/* Add/Edit Modal */}
@@ -317,44 +307,59 @@ const Departments = () => {
                     onClick={closeModal}
                   ></button>
                 </div>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                  <div className="modal-body">
-                    {modalError && <p className="text-danger">{modalError}</p>}
-                    <div className="mb-3">
-                      <label className="form-label">Name</label>
-                      <input
-                        className="form-control"
-                        {...register("name", { required: "Name is required" })}
+
+                {/* Wrap form in FormProvider */}
+                <FormProvider {...methods}>
+                  <form onSubmit={handleSubmit(onSubmit)}>
+                    <div className="modal-body">
+                      {modalError && (
+                        <p className="text-danger">{modalError}</p>
+                      )}
+
+                      <div className="mb-3">
+                        <FormInput<DepartmentForm>
+                          name="name"
+                          label="Name"
+                          required="Name is required"
+                        />
+                      </div>
+
+                      <div className="mb-3">
+                        <FormSelect<DepartmentForm, DepartmentForm["status"]>
+                          name="status"
+                          label="Status"
+                          control={control}
+                          options={statusOptions}
+                          placeholder={
+                            loading
+                              ? "Loading departments..."
+                              : "Select department"
+                          }
+                          disabled={loading}
+                          rules={{ required: "Department is required" }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="modal-footer">
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={closeModal}
                         disabled={modalSaving}
-                      />
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn btn-primary"
+                        disabled={modalSaving}
+                      >
+                        {modalSaving ? "Saving..." : "Save"}
+                      </button>
                     </div>
-                    <div className="mb-3">
-                      <FormSelect
-                        name="status"
-                        label="Status"
-                        control={control}
-                        options={statusOptions}
-                      />
-                    </div>
-                  </div>
-                  <div className="modal-footer">
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={closeModal}
-                      disabled={modalSaving}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn btn-primary"
-                      disabled={modalSaving}
-                    >
-                      {modalSaving ? "Saving..." : "Save"}
-                    </button>
-                  </div>
-                </form>
+                  </form>
+                </FormProvider>
               </div>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import api from "../api";
 import { useEffect, useState, useCallback, useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, FormProvider } from "react-hook-form";
 import type { Position } from "../types/position";
 import type { Department } from "../types/department";
 import type { Sort } from "../types/sort";
@@ -11,6 +11,7 @@ import LoadingPage from "../components/LoadingPage";
 import PageHeader from "../components/PageHeader";
 import Status from "../components/Status";
 import FormSelect from "../components/FormSelect";
+import FormInput from "../components/FormInput";
 
 type PositionForm = {
   name: string;
@@ -36,9 +37,7 @@ const Positions = () => {
   const [modalShow, setModalShow] = useState(false); // Controls whether modal is mounted
   const [modalVisible, setModalVisible] = useState(false); // Controls CSS animation
 
-  const [editingPosition, setEditingPosition] = useState<Position | null>(
-    null
-  );
+  const [editingPosition, setEditingPosition] = useState<Position | null>(null);
   const [modalSaving, setModalSaving] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
 
@@ -55,14 +54,17 @@ const Positions = () => {
     { value: "inactive", label: "Inactive" },
   ];
 
-  /* React Hook Form */
-  const { control, register, handleSubmit, reset, formState: { errors } } = useForm<PositionForm>({
+  // Central React Hook Form instance for modal
+  const methods = useForm<PositionForm>({
+    mode: "onTouched", // errors appear on blur
     defaultValues: {
       name: "",
       department_id: null,
       status: "active",
     },
   });
+
+  const { control, handleSubmit, reset } = methods;
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -353,19 +355,12 @@ const Positions = () => {
                     onClick={closeModal}
                   ></button>
                 </div>
-                <form onSubmit={handleSubmit(onSubmit)}>
+                 <FormProvider {...methods}>
+                   <form onSubmit={handleSubmit(onSubmit)}>
                   <div className="modal-body">
                     {modalError && <p className="text-danger">{modalError}</p>}
                     <div className="mb-3">
-                      <label className="form-label">Name</label>
-                      <input
-      className={`form-control ${errors.name ? "is-invalid" : ""}`}
-      {...register("name", { required: "Name is required" })}
-      disabled={modalSaving}
-    />
-    {errors.name && (
-      <small className="text-danger">{errors.name.message}</small>
-    )}
+                      <FormInput<PositionForm> name="name" label="Name" required="Name is required" />
                     </div>
                     <div className="mb-3">
                       <FormSelect<PositionForm, number>
@@ -409,6 +404,8 @@ const Positions = () => {
                     </button>
                   </div>
                 </form>
+                 </FormProvider>
+               
               </div>
             </div>
           </div>

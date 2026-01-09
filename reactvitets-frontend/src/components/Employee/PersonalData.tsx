@@ -6,6 +6,7 @@ import type { Employee } from "../../types/employee";
 import FormSelect from "../FormSelect";
 import { FormDatePicker } from "../FormDatePicker";
 import type { Option } from "../FormSelect";
+import FormInput from "../FormInput";
 
 export default function PersonalDataTab() {
   const { register, control } = useFormContext<Employee>();
@@ -33,23 +34,19 @@ export default function PersonalDataTab() {
     <>
       <div className="row g-3 mb-3">
         <div className="col-md-3">
-          <label className="form-label fw-bold">Last Name</label>
-          <input className="form-control" {...register("lastname")} />
+          <FormInput<Employee> name="lastname" label="Last Name" required="Lastname is required"/>
         </div>
 
         <div className="col-md-3">
-          <label className="form-label fw-bold">First Name</label>
-          <input className="form-control" {...register("firstname")} />
+           <FormInput<Employee> name="firstname" label="First Name" required="Firstname is required"/>
         </div>
 
         <div className="col-md-3">
-          <label className="form-label fw-bold">Middle Name</label>
-          <input className="form-control" {...register("middlename")} />
+           <FormInput<Employee> name="middlename" label="Middle Name" />
         </div>
 
         <div className="col-md-3">
-          <label className="form-label fw-bold">Extension</label>
-          <input className="form-control" {...register("extension")} />
+           <FormInput<Employee> name="extension" label="Extension Name" />
         </div>
       </div>
 

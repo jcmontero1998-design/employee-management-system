@@ -20,5 +20,7 @@ export interface Employee {
   birthdate: Date | string;
   birthplace: string;
   civil_status: "married" | "widowed" | "single";
+  department_id: number | null;
+  position_id?: number | null;
   
 }
