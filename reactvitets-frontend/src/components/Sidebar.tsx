@@ -26,7 +26,6 @@ export default function Sidebar() {
   const isEmployeeActive = location.pathname.startsWith("/employee");
   const isApplicantActive = location.pathname.startsWith("/applicant");
   const isAdminTable = location.pathname.startsWith("/department") || location.pathname.startsWith("/position");
-  const isTodoActive = location.pathname.startsWith("/todo");
 
   return (
     <nav id="sidebar" className={isClosed ? "close" : ""}>
@@ -118,47 +117,6 @@ export default function Sidebar() {
           </ul>
         </li>
 
-        {/* Todo */}
-        <li className={`main-li ${isTodoActive ? "active" : ""}`}>
-          <button
-            className={`dropdown-btn ${openSubMenu === "todo" ? "rotate" : ""}`}
-            onClick={() => toggleSubMenu("todo")}
-          >
-            <span>Todo Lists</span>
-            <i
-              className={`bi bi-chevron-down fs-6 ${openSubMenu === "todo" ? "open" : ""}`}
-            ></i>
-          </button>
-
-          <ul className={`sub-menu ${openSubMenu === "todo" ? "show" : ""}`}>
-            <div>
-              <li>
-                <NavLink
-                  to="/todo/work"
-                  className={({ isActive }) => (isActive ? "sub-active" : "")}
-                >
-                  Work
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/todo/private"
-                  className={({ isActive }) => (isActive ? "sub-active" : "")}
-                >
-                  Private
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/todo/coding"
-                  className={({ isActive }) => (isActive ? "sub-active" : "")}
-                >
-                  Coding
-                </NavLink>
-              </li>
-            </div>
-          </ul>
-        </li>
 
         {/* Profile */}
         <li>

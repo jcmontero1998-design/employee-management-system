@@ -7,7 +7,6 @@ export interface Address {
 }
 export interface Employee {
   id?: number;
-  name: string;
   email: string;
   contact: string;
   firstname: string;
@@ -22,5 +21,7 @@ export interface Employee {
   civil_status: "married" | "widowed" | "single";
   department_id: number | null;
   position_id?: number | null;
+  department_name: string;
+  position_name: string;
   
 }

@@ -11,7 +11,7 @@ export default function SavingModal({
 
   return (
     <div
-      className="position-fixed bottom-0 end-0 p-3"
+      className="position-fixed end-0 p-3"
       style={{ zIndex: 1080 }}
     >
       <div className="toast show align-items-center text-bg-primary border-0">

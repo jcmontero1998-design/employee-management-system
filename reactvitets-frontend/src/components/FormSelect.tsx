@@ -58,6 +58,7 @@ const FormSelect = <TFormValues extends FieldValues, TValue = string | number>({
               onChange={(option: SingleValue<Option<TValue>>) =>
                 field.onChange(option?.value ?? (null as unknown as TValue))
               }
+              className={`${fieldState?.error ? "is-invalid" : ""}`}
             />
             {fieldState.error && (
               <small className="text-danger">{fieldState.error.message}</small>

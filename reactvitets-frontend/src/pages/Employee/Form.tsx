@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useForm, FormProvider } from "react-hook-form";
+import { useForm, FormProvider, type FieldErrors } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import "react-datepicker/dist/react-datepicker.css";
 
@@ -21,6 +21,12 @@ const EmployeeForm = () => {
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [activeTab, setActiveTab] = useState("pd");
+
+  // Map form fields to tabs
+  const tabFields: Record<string, (keyof Employee)[]> = {
+    pd: ["firstname", "lastname", "email"],
+    wd: ["department_id", "position_id"],
+  };
 
   // =========================
   // React Hook Form
@@ -48,9 +54,11 @@ const EmployeeForm = () => {
       department_id: null,
       position_id: null,
     },
+    shouldUnregister: false, // keeps hidden tab fields registered
+    mode: "onSubmit", // validate only on submit
   });
 
-  const { handleSubmit, reset } = methods;
+  const { reset, handleSubmit, formState, trigger } = methods;
 
   // =========================
   // Load data for EDIT
@@ -91,12 +99,8 @@ const EmployeeForm = () => {
           birthplace: normalizedData.birthplace ?? "",
           civil_status: normalizedData.civil_status ?? "",
           contact: normalizedData.contact ?? "",
-          department_id: normalizedData.department_id
-            ? Number(normalizedData.department_id)
-            : null,
-          position_id: normalizedData.position_id
-            ? Number(normalizedData.position_id)
-            : null,
+          department_id: normalizedData.department_id,
+          position_id: normalizedData.position_id,
         });
       })
       .catch((err) => {
@@ -112,7 +116,7 @@ const EmployeeForm = () => {
   }, [id, isEdit, navigate, reset]);
 
   // =========================
-  // Submit
+  // Helper: append FormData
   // =========================
   function appendFormData(formData: FormData, data: Employee) {
     Object.entries(data).forEach(([key, value]) => {
@@ -128,29 +132,47 @@ const EmployeeForm = () => {
     });
   }
 
-  const onSubmit: SubmitHandler<Employee> = async (data) => {
-    setSaving(true);
-    const payload = new FormData();
-    appendFormData(payload, data);
+  // =========================
+  // Submit
+  // =========================
+ const onSubmitHandler: SubmitHandler<Employee> = async (data) => {
+  console.log("Form data:", data); // all valid fields
 
-    try {
-      if (isEdit) {
-        await api.put(`/employees/${id}`, payload, {
-          headers: { "Content-Type": "application/json" },
-        });
-      } else {
-        await api.post("/employees", payload, {
-          headers: { "Content-Type": "application/json" },
-        });
-      }
-      navigate(`/employee/edit/${id}`);
-    } finally {
-      setSaving(false);
+  setSaving(true);
+  const payload = new FormData();
+  appendFormData(payload, data);
+
+  try {
+    if (isEdit) {
+      await api.put(`/employees/${id}`, payload, {
+        headers: { "Content-Type": "application/json" },
+      });
+    } else {
+      await api.post("/employees", payload, {
+        headers: { "Content-Type": "application/json" },
+      });
     }
-  };
+    navigate(`/employee/edit/${id}`);
+  } finally {
+    setSaving(false);
+  }
+};
+
+const onErrorHandler = (errors: FieldErrors<Employee>) => {
+  console.log("Validation errors:", errors);
+
+  // switch to first tab with error
+  for (const [tab, fields] of Object.entries(tabFields)) {
+    for (const field of fields) {
+      if (errors[field]) {
+        setActiveTab(tab);
+        return;
+      }
+    }
+  }
+};
 
   if (loading) return <LoadingPage />;
-
   if (saving) return <SavingModal show={saving} message="Saving employee..." />;
 
   return (
@@ -162,19 +184,25 @@ const EmployeeForm = () => {
 
       <div className="card shadow-sm">
         <FormProvider {...methods}>
-          <form onSubmit={handleSubmit(onSubmit)} className="card-body">
+          <form onSubmit={handleSubmit(onSubmitHandler, onErrorHandler)} className="card-body">
             {/* TABS */}
             <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
-
+          
             {/* TAB CONTENT */}
-            {activeTab === "pd" && <PersonalDataTab />}
-            {activeTab === "wd" && <WorkDetailsTab />}
-            {/*  {activeTab === "eb" && <EmploymentBackgroundTab />}
-    {activeTab === "wd" && <WorkDetailsTab />} */}
+            <div style={{ display: activeTab === "pd" ? "block" : "none" }}>
+              <PersonalDataTab />
+            </div>
+            <div style={{ display: activeTab === "wd" ? "block" : "none" }}>
+              <WorkDetailsTab />
+            </div>
 
             {/* ACTIONS */}
             <div className="mt-4">
-              <button className="btn btn-primary me-2" disabled={saving}>
+              <button
+                type="submit"
+                className="btn btn-primary me-2"
+                disabled={saving}
+              >
                 {saving ? "Saving..." : "Save Changes"}
               </button>
               <button

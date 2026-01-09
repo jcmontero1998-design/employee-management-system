@@ -26,24 +26,32 @@ class EmployeeController extends ResourceController
         // ---- Query Builder (SQL-safe) ----
         $builder = $this->model;
 
+        $builder->select('e.*, d.name as department_name, p.name as position_name');
+        $builder->from('employees e');
+        $builder->join('department d', 'd.id = e.department_id', 'left');
+        $builder->join('position p', 'p.id = e.position_id', 'left');
+
         if ($search !== '') {
             $builder->groupStart()
-                ->like('lastname', $search)
-                ->orLike('firstname', $search)
-                ->orLike('middlename', $search)
-                ->orLike('extension', $search)
-                ->orLike('email', $search)
+                ->like('e.lastname', $search)
+                ->orLike('e.firstname', $search)
+                ->orLike('e.middlename', $search)
+                ->orLike('e.extension', $search)
+                ->orLike('e.email', $search)
+                ->orLike('p.name', $search)
+                ->orLike('d.name', $search)
                 ->groupEnd();
         }
 
-        $builder->where('status !=', 'onboarding');
+        $builder->where('e.status !=', 'onboarding');
+        $builder->groupBy('e.id');
 
         // countAllResults(false) keeps the builder state
         $total = $builder->countAllResults(false);
 
         $employees = $builder
             ->orderBy($sortField, $sortOrder)
-            ->paginate($perPage, 'group1', $page);
+            ->paginate($perPage, 'default', $page);
 
         // ---- Output encoding (XSS-safe) ----
         array_walk_recursive($employees, function (&$value) {

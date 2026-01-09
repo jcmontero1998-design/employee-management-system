@@ -115,15 +115,20 @@ export default function WorkDetails() {
             label="Position"
             control={control}
             options={filteredPositionOptions}
-            rules={{ required: "Position is required" }}
+            rules={{
+              required: "Position is required",
+              validate: () =>
+                filteredPositionOptions.length > 0 || "No positions available",
+            }}
             placeholder={
-              loadingPositions ? "Loading Positions..." : "Select Position"
+              !departmentId
+                ? "Select Department first"
+                : loadingPositions
+                ? "Loading Positions..."
+                : "Select Position"
             }
-            disabled={
-              !departmentId ||
-              loadingPositions ||
-              filteredPositionOptions.length === 0
-            }
+            isClearable
+            disabled={loadingPositions} // only disable during loading
           />
         </div>
       </div>

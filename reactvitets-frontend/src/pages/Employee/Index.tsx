@@ -126,11 +126,11 @@ const Employees = () => {
             <table className="table mb-0">
               <thead>
                 <tr>
-                  <th onClick={() => handleSort("id")}>ID</th>
                   <th onClick={() => handleSort("name")}>Name</th>
                   <th onClick={() => handleSort("email")}>Email</th>
+                  <th onClick={() => handleSort("department")}>Department</th>
+                  <th onClick={() => handleSort("position")}>Position</th>
                   <th onClick={() => handleSort("status")}>Status</th>
-                  <th onClick={() => handleSort("created_at")}>Created</th>
                   <th className="text-end pe-3">Actions</th>
                 </tr>
               </thead>
@@ -138,13 +138,13 @@ const Employees = () => {
               <tbody>
                 {employees.map((emp) => (
                   <tr key={emp.id}>
-                    <td>{emp.id}</td>
                     <td>{formatFullname(emp, "last_first_middle")}</td>
                     <td>{emp.email}</td>
+                    <td>{emp.department_name}</td>
+                    <td>{emp.position_name}</td>
                     <td>
                       <EmployeeStatus status={emp.status} />
                     </td>
-                    <td></td>
                     <td className="text-end pe-3">
                       <button
                         className="btn btn-sm btn-primary me-2"
