@@ -5,7 +5,7 @@ namespace App\Controllers;
 use CodeIgniter\RESTful\ResourceController;
 use App\Models\DepartmentModel;
 
-class DepartmentController extends ResourceController
+class DepartmentController extends BaseController
 {
     protected $modelName = DepartmentModel::class;
     protected $format = 'json';

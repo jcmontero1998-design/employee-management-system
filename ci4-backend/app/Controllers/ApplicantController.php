@@ -2,13 +2,20 @@
 
 namespace App\Controllers;
 
-use CodeIgniter\RESTful\ResourceController;
 use App\Models\ApplicantModel;
+use App\Models\UserModel;
 
-class ApplicantController extends ResourceController
+class ApplicantController extends BaseController
 {
     protected $modelName = ApplicantModel::class;
+    protected $userModel;
     protected $format = 'json';
+
+    public function __construct()
+    {
+        $this->userModel = new UserModel(); // instantiate once
+
+    }
 
     public function index()
     {
@@ -113,27 +120,38 @@ class ApplicantController extends ResourceController
             return $this->failValidationErrors('Invalid data');
         }
 
-        if (isset($data['address'])) {
-            // Ensure address is valid JSON
-            $data['address'] = json_encode(json_decode($data['address'], true));
-        }
-        // Debug: log the data to check before updating
-        #log_message('debug', 'Updating employee: ' . $id . ' ' . print_r($data, true));
+        return $this->handleTransaction(function () use ($id, $data) {
+            $this->db->transBegin();
 
-        $employeeBefore = $this->model->find($id);
-        log_message('debug', 'Before update: ' . print_r($employeeBefore, true));
+            $status = $data['status'] ?? "";
+            if (isset($data['address'])) {
+                $data['address'] = json_encode(json_decode($data['address'], true));
+            }
+            #log_message('debug', 'data: ' . $data['status']);
+            $this->model->setValidationRules([
+                'email' => 'required|valid_email|is_unique[employees.email,id,' . $id . ']'
+            ]);
+            if ($status == "hired") {
+                $userData = array(
+                    'employee_id' => $id,
+                    'email' => $this->formatFullname($data, 'initial') . "@domain.com",
+                    'password' => password_hash('password123', PASSWORD_DEFAULT),
+                    'user_group_id' => '1'
+                );
+                $this->userModel->setValidationRules([
+                    'email' => 'required|valid_email'
+                ]);
+                $userId = $this->userModel->insert($userData);
+                if (!$userId) {
+                    return $this->respond(['message' => 'User Not Created, Therefore cannot proceed to hired.']);
+                }
+            }
 
-        $rules = [
-            'email' => 'required|valid_email|is_unique[employees.email,id,' . $id . ']'
-        ];
-        $this->model->setValidationRules($rules);
-        $this->model->update($id, $data);
+            $this->model->update($id, $data);
+            $this->db->transCommit();
 
-        $employeeAfter = $this->model->find($id);
-        log_message('debug', 'After update: ' . print_r($employeeAfter, true));
-
-
-        return $this->respond(['message' => 'Employee updated']);
+            return $this->respond(['message' => 'Employee updated']);
+        });
     }
 
 

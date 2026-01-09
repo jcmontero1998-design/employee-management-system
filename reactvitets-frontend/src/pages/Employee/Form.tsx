@@ -58,7 +58,7 @@ const EmployeeForm = () => {
     mode: "onSubmit", // validate only on submit
   });
 
-  const { reset, handleSubmit, formState, trigger } = methods;
+  const { reset, handleSubmit } = methods;
 
   // =========================
   // Load data for EDIT
@@ -135,42 +135,37 @@ const EmployeeForm = () => {
   // =========================
   // Submit
   // =========================
- const onSubmitHandler: SubmitHandler<Employee> = async (data) => {
-  console.log("Form data:", data); // all valid fields
+  const onSubmitHandler: SubmitHandler<Employee> = async (data) => {
+    setSaving(true);
+    const payload = new FormData();
+    appendFormData(payload, data);
 
-  setSaving(true);
-  const payload = new FormData();
-  appendFormData(payload, data);
-
-  try {
-    if (isEdit) {
-      await api.put(`/employees/${id}`, payload, {
-        headers: { "Content-Type": "application/json" },
-      });
-    } else {
-      await api.post("/employees", payload, {
-        headers: { "Content-Type": "application/json" },
-      });
+    try {
+      if (isEdit) {
+        await api.put(`/employees/${id}`, payload, {
+          headers: { "Content-Type": "application/json" },
+        });
+      } else {
+        await api.post("/employees", payload, {
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+      navigate(`/employee/edit/${id}`);
+    } finally {
+      setSaving(false);
     }
-    navigate(`/employee/edit/${id}`);
-  } finally {
-    setSaving(false);
-  }
-};
+  };
 
-const onErrorHandler = (errors: FieldErrors<Employee>) => {
-  console.log("Validation errors:", errors);
-
-  // switch to first tab with error
-  for (const [tab, fields] of Object.entries(tabFields)) {
-    for (const field of fields) {
-      if (errors[field]) {
-        setActiveTab(tab);
-        return;
+  const onErrorHandler = (errors: FieldErrors<Employee>) => {
+    for (const [tab, fields] of Object.entries(tabFields)) {
+      for (const field of fields) {
+        if (errors[field]) {
+          setActiveTab(tab);
+          return;
+        }
       }
     }
-  }
-};
+  };
 
   if (loading) return <LoadingPage />;
   if (saving) return <SavingModal show={saving} message="Saving employee..." />;
@@ -184,10 +179,13 @@ const onErrorHandler = (errors: FieldErrors<Employee>) => {
 
       <div className="card shadow-sm">
         <FormProvider {...methods}>
-          <form onSubmit={handleSubmit(onSubmitHandler, onErrorHandler)} className="card-body">
+          <form
+            onSubmit={handleSubmit(onSubmitHandler, onErrorHandler)}
+            className="card-body"
+          >
             {/* TABS */}
             <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
-          
+
             {/* TAB CONTENT */}
             <div style={{ display: activeTab === "pd" ? "block" : "none" }}>
               <PersonalDataTab />
@@ -208,7 +206,7 @@ const onErrorHandler = (errors: FieldErrors<Employee>) => {
               <button
                 type="button"
                 className="btn btn-danger"
-                onClick={() => navigate(-1)}
+                onClick={() => navigate("/employee")}
               >
                 Back
               </button>

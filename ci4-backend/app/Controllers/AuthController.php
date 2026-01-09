@@ -45,7 +45,7 @@ class AuthController extends BaseController
         }
 
         $permissionData = $userPermissionModel->getPermissionsById($user['user_group_id']);
-        $employeeData = $employeeModel->getEmployeeByUserId($user['id']);
+        $employeeData = $employeeModel->getEmployeeByUserId($user['employee_id']);
         #log_message('debug', json_encode(json_decode($permissionData['permissions'])));
         // Verify password against hashed password
         if (!password_verify(trim($data['password']), $user['password'])) {
@@ -94,13 +94,13 @@ class AuthController extends BaseController
             'samesite' => 'Lax'
         ]);
 
-        log_message('debug', 'Login successful for user ID: ' . $user['id']);
+        log_message('debug', 'Login successful for user ID: ' . $user['id'] . ' EmployeeID: ' . $employeeData['id']);
 
         return $this->respond([
             'status' => 200,
             'message' => 'Logged in successfully',
             'user' => [
-                'id' => $user['id'],
+                'id' => $employeeData['id'],
                 'email' => $user['email'],
                 'permissions' => $user['permissions'] ?? [],
                 'fullname' => $this->formatFullname($employeeData, 'default'),

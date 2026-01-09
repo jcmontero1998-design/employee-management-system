@@ -16,7 +16,7 @@ export interface Employee {
   status: "hired" | "terminated" | "resigned" | "onboarding";
   address: Address;
   gender: "male" | "female" | "other";
-  birthdate: Date | string;
+  birthdate?: Date | string | null;
   birthplace: string;
   civil_status: "married" | "widowed" | "single";
   department_id: number | null;

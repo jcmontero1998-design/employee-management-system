@@ -15,10 +15,14 @@ class CreateUser extends Migration
                 'unsigned'       => true,
                 'auto_increment' => true,
             ],
+            'employee_id'       => [
+                'type'       => 'VARCHAR',
+                'constraint' => '11',
+                'unique'     => true,
+            ],
             'email'       => [
                 'type'       => 'VARCHAR',
                 'constraint' => '150',
-                'unique'     => true,
             ],
             'password'       => [
                 'type'       => 'VARCHAR',

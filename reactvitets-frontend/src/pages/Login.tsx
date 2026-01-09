@@ -37,33 +37,35 @@ export default function Login() {
         </div>
       </div>
       <div className="auth-right">
-        <div className="login-card">
-          <input
-            type="text"
-            placeholder="Email"
-            className="login-input"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            className="login-input"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <button
-            className="login-btn"
-            onClick={handleLogin}
-            disabled={loading}
-          >
-            {loading ? "Logging in..." : "Log in"}
-          </button>
+        <form onSubmit={handleLogin}>
+          <div className="login-card">
+            <input
+              type="text"
+              placeholder="Email"
+              className="login-input"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              className="login-input"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <button
+              className="login-btn"
+              onClick={handleLogin}
+              disabled={loading}
+            >
+              {loading ? "Logging in..." : "Log in"}
+            </button>
 
-          <a href="#" className="forgot-link">
-            Forgot password?
-          </a>
-        </div>
+            <a href="#" className="forgot-link">
+              Forgot password?
+            </a>
+          </div>
+        </form>
       </div>
     </div>
   );

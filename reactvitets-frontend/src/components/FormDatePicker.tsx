@@ -25,31 +25,47 @@ export const FormDatePicker = <T extends FieldValues>({
   return (
     <>
       <label className="form-label fw-bold">{label}</label>
+
       <Controller
         name={name}
         control={control}
         rules={{ required: required ? `${label} is required` : false }}
-        render={({ field, fieldState }) => (
-          <>
-            <DatePicker
-              className="form-control"
-              placeholderText={placeholder || `Select ${label.toLowerCase()}`}
-              selected={field.value ? new Date(field.value) : null}
-              onChange={(date: Date | null) =>
-                field.onChange(date ? date.toISOString().substring(0, 10) : "")
-              }
-              showMonthDropdown
-              showYearDropdown
-              dropdownMode="select"
-              minDate={minDate}
-              maxDate={maxDate}
-            />
-            {fieldState.error && (
-              <small className="text-danger">{fieldState.error.message}</small>
-            )}
-          </>
-        )}
+        render={({ field, fieldState }) => {
+          const selectedDate =
+            field.value && !isNaN(new Date(field.value).getTime())
+              ? new Date(field.value)
+              : null;
+
+          return (
+            <>
+              <DatePicker
+                className="form-control"
+                placeholderText={placeholder || `Select ${label.toLowerCase()}`}
+                selected={selectedDate}
+                onChange={(date: Date | null) =>
+                  field.onChange(
+                    date ? date.toISOString().slice(0, 10) : null
+                  )
+                }
+                showMonthDropdown
+                showYearDropdown
+                dropdownMode="select"
+                minDate={minDate}
+                maxDate={maxDate}
+              />
+
+              {fieldState.error && (
+                <small className="text-danger">
+                  {fieldState.error.message}
+                </small>
+              )}
+            </>
+          );
+        }}
       />
     </>
   );
 };
+
+
+

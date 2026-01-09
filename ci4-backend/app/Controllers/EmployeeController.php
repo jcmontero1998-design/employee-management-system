@@ -5,7 +5,7 @@ namespace App\Controllers;
 use CodeIgniter\RESTful\ResourceController;
 use App\Models\EmployeeModel;
 
-class EmployeeController extends ResourceController
+class EmployeeController extends BaseController
 {
     protected $modelName = EmployeeModel::class;
     protected $format = 'json';

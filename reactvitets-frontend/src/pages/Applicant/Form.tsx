@@ -142,7 +142,7 @@ const EmployeeForm = () => {
     setSaving(true);
     const payload = new FormData();
     appendFormData(payload, data);
-
+    const employmentStatus = data["status"] ?? "";
     try {
       if (isEdit) {
         await api.put(`/applicant/${id}`, payload, {
@@ -153,7 +153,15 @@ const EmployeeForm = () => {
           headers: { "Content-Type": "application/json" },
         });
       }
+      if (employmentStatus == "hired") {
+        navigate(`/employee`);
+        setSaving(false);
+        return;
+      }
       navigate(`/applicant/edit/${id}`);
+    } catch (error) {
+      console.log("Update failed:", error);
+      reset();
     } finally {
       setSaving(false);
     }
@@ -190,17 +198,11 @@ const EmployeeForm = () => {
               </div>
 
               <div className="col-md-3">
-                <FormInput<Employee>
-                  name="middlename"
-                  label="Middle Name"
-                />
+                <FormInput<Employee> name="middlename" label="Middle Name" />
               </div>
 
               <div className="col-md-3">
-                <FormInput<Employee>
-                  name="extension"
-                  label="Extension"
-                />
+                <FormInput<Employee> name="extension" label="Extension" />
               </div>
             </div>
 
@@ -222,16 +224,10 @@ const EmployeeForm = () => {
                   name="birthdate"
                   control={control}
                   label="Birthdate"
-                  required
                 />
               </div>
               <div className="col-md-5">
-                <label className="form-label fw-bold">Birthplace</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  {...register("birthplace", { required: true })}
-                />
+                <FormInput<Employee> name="birthplace" label="Birthplace" />
               </div>
             </div>
             <div className="row g-3">
@@ -245,13 +241,7 @@ const EmployeeForm = () => {
                 />
               </div>
               <div className="col-md-3">
-                <label className="form-label fw-bold">Contact</label>
-                <input
-                  className="form-control"
-                  autoComplete="off"
-                  type="text"
-                  {...register("contact", { required: true })}
-                />
+                <FormInput<Employee> name="contact" label="Contact" />
               </div>
               <div className="col-md-5">
                 <label className="form-label fw-bold">Email</label>
@@ -294,7 +284,7 @@ const EmployeeForm = () => {
               <button
                 type="button"
                 className="btn btn-danger"
-                onClick={() => navigate(-1)}
+                onClick={() => navigate("/applicant")}
               >
                 Back
               </button>

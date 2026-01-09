@@ -10,6 +10,7 @@ class UserModel extends Model
     protected $primaryKey = 'id';
 
     protected $allowedFields = [
+        'employee_id',
         'email',
         'password',
         'user_group_id',
@@ -18,7 +19,15 @@ class UserModel extends Model
     protected $casts = [
         'permissions' => 'json'
     ];
+    protected $validationRules = [
+        'employee_id' => 'valid_email|is_unique[users.id,id,{id}]',
+    ];
 
+    protected $validationMessages = [
+        'employee_id' => [
+            'is_unique' => 'Email already exists',
+        ]
+    ];
     protected $returnType = 'array';
 
     public function getUserByEmail($email)

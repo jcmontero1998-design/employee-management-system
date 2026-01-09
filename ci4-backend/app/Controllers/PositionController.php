@@ -5,7 +5,7 @@ namespace App\Controllers;
 use CodeIgniter\RESTful\ResourceController;
 use App\Models\PositionModel;
 
-class PositionController extends ResourceController
+class PositionController extends BaseController
 {
     protected $modelName = PositionModel::class;
     protected $format = 'json';

@@ -7,6 +7,7 @@ use CodeIgniter\HTTP\CLIRequest;
 use CodeIgniter\HTTP\IncomingRequest;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
+use CodeIgniter\RESTful\ResourceController;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -19,7 +20,7 @@ use Psr\Log\LoggerInterface;
  *
  * For security be sure to declare any new methods as protected or private.
  */
-abstract class BaseController extends Controller
+abstract class BaseController extends ResourceController
 {
     /**
      * Instance of the main Request object.
@@ -46,6 +47,8 @@ abstract class BaseController extends Controller
     /**
      * Constructor.
      */
+    protected $db;
+
     public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
     {
         // Do Not Edit This Line
@@ -54,7 +57,30 @@ abstract class BaseController extends Controller
         // Preload any models, libraries, etc, here.
 
         // E.g.: $this->session = \Config\Services::session();
+        $this->db = \Config\Database::connect();
     }
+
+    // Optional: global method wrapper
+    protected function handleTransaction(callable $fn)
+    {
+        try {
+            return $fn();
+        } catch (\Throwable $e) {
+            // rollback any DB transaction
+            if ($this->db && $this->db->transStatus() !== false) {
+                $this->db->transRollback();
+            }
+
+            // log the error
+            log_message('error', $e->getMessage());
+
+            // send JSON response or redirect
+            return $this->response
+                ->setStatusCode(500)
+                ->setJSON(['message' => 'Internal Server Error']);
+        }
+    }
+
     public function formatFullname($employee, $format = 'last_first_middle')
     {
         $firstname = $employee['firstname'];
@@ -73,7 +99,9 @@ abstract class BaseController extends Controller
             case 'first_last':
                 $fullname = "$firstname $lastname";
                 break;
-
+            case 'initial':
+                $fullname = substr($firstname, 0, 1) . substr($middlename, 0, 1) . substr($lastname, 0, 1);
+                break;
             case 'last_first':
                 $fullname = "$lastname, $firstname";
                 if ($middlename) $fullname .= " $middlename";

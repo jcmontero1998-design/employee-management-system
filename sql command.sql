@@ -1,6 +1,6 @@
 
 CREATE TABLE refresh_tokens (
-  id INT AUTO_INCREMENT PRIMARY KEY,
+  id INT PRIMARY KEY,
   user_id INT,
   token VARCHAR(255),
   expires_at DATETIME,
