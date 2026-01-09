@@ -2,6 +2,7 @@ import {
   type FieldValues,
   type Path,
   useFormContext,
+  type RegisterOptions,
   type FieldError,
   type UseFormRegister,
 } from "react-hook-form";
@@ -10,18 +11,22 @@ type FormInputProps<T extends FieldValues> = {
   name: Path<T>;
   label: string;
   type?: string;
+  placeholder?: string;
   required?: boolean | string;
   register?: UseFormRegister<T>;
   errors?: Partial<Record<Path<T>, FieldError>>;
+  rules?: RegisterOptions<T, Path<T>>; // <--- Use T and Path<T>
 };
 
 export default function FormInput<T extends FieldValues>({
   name,
   label,
   type = "text",
+  placeholder = "",
   required = false,
   register: propRegister,
   errors: propErrors,
+  rules,
 }: FormInputProps<T>) {
   const context = useFormContext<T>();
   const register = propRegister ?? context?.register;
@@ -35,6 +40,14 @@ export default function FormInput<T extends FieldValues>({
     );
   }
 
+  // Merge required + rules safely
+  const validationRules: RegisterOptions<T, Path<T>> = {
+    ...rules,
+    ...(required
+      ? { required: typeof required === "string" ? required : `${label} is required` }
+      : {}),
+  };
+
   return (
     <div>
       <label className="form-label fw-bold">
@@ -44,15 +57,9 @@ export default function FormInput<T extends FieldValues>({
 
       <input
         type={type}
+        placeholder={placeholder}
         className={`form-control ${error ? "is-invalid" : ""}`}
-        {...register(name, {
-          ...(required && {
-            required:
-              typeof required === "string"
-                ? required
-                : `${label} is required`,
-          }),
-        })}
+        {...register(name, validationRules)}
       />
 
       {error && <small className="text-danger">{error.message}</small>}

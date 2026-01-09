@@ -6,7 +6,7 @@ import RequirePermission from "./components/RequirePermission";
 import MainLayout from "./components/MainLayout";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
-import Invoice from "./pages/Invoice";
+import Profile from "./pages/Profile";
 import Employee from "./pages/Employee/Index";
 import EmployeeForm from "./pages/Employee/Form";
 import Applicant from "./pages/Applicant/Index";
@@ -112,11 +112,12 @@ function App() {
             }
           />
 
+         {/* Profile */}
           <Route
-            path="/invoice"
+            path="/profile"
             element={
-              <RequirePermission permission="viewInvoice">
-                <Invoice />
+              <RequirePermission permission="viewProfile">
+                <Profile />
               </RequirePermission>
             }
           />

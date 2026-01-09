@@ -25,7 +25,7 @@ class UserModel extends Model
 
     protected $validationMessages = [
         'employee_id' => [
-            'is_unique' => 'Email already exists',
+            'is_unique' => 'Employee ID already exists',
         ]
     ];
     protected $returnType = 'array';

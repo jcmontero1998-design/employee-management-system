@@ -13,12 +13,12 @@
   text-wrap: nowrap;
   font-size: 13px;
 
-  li.active{
+  li.active {
     background-color: #dfe3ee;
-    button{
+    button {
       background-color: #dfe3ee;
     }
-    ul.sub-menu{
+    ul.sub-menu {
       background-color: #f7f7f7;
     }
   }
@@ -115,6 +115,19 @@
     h2,
     p {
       margin-top: 1em;
+    }
+  }
+
+  li > div.logout {
+    padding: 0.85em;
+    text-decoration: none;
+    color: var(--text-clr);
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    &:hover {
+      background-color: var(--hover-clr);
+      cursor: pointer;
     }
   }
 }

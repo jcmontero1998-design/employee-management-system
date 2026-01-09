@@ -11,6 +11,12 @@ use CodeIgniter\API\ResponseTrait;
 class AuthController extends BaseController
 {
     use ResponseTrait;
+    protected $userModel;
+
+    public function __construct()
+    {
+        $this->userModel = new UserModel();
+    }
 
     public function login()
     {
@@ -30,7 +36,7 @@ class AuthController extends BaseController
 
         $remember = $data['remember'] ?? false;
 
-        $userModel = new UserModel();
+        $userModel = $this->userModel;
         $userPermissionModel = new UserPermissionModel();
         $refreshModel = new RefreshTokenModel();
         $employeeModel = new EmployeeModel();
@@ -233,6 +239,55 @@ class AuthController extends BaseController
             return $this->respond($user);
         } catch (\Exception $e) {
             return $this->failUnauthorized('Invalid token');
+        }
+    }
+
+    public function updateUser()
+    {
+        helper('jwt_helper');
+        $token = $this->request->getCookie('access_token');
+        $user = decodeAccessToken($token);
+        $userModel = $this->userModel;
+
+        $id = $user->sub; #user ID
+        // Parse JSON request
+        $data = $this->request->getJSON(true);
+
+        if (!$id) {
+            return $this->fail('User ID is required', 400);
+        }
+
+        // Fetch existing user
+        $user = $userModel->find($id);
+        if (!$user) {
+            return $this->failNotFound('User not found');
+        }
+
+        $updateData = [];
+
+        // Update email if provided
+        if (!empty($data['email'])) {
+            $updateData['email'] = trim($data['email']);
+        }
+
+        // Update password if provided
+        if (!empty($data['password'])) {
+            $updateData['password'] = password_hash(trim($data['password']), PASSWORD_DEFAULT);
+        }
+
+        if (empty($updateData)) {
+            return $this->fail('No valid fields to update', 400);
+        }
+
+        try {
+            $userModel->update($id, $updateData);
+            return $this->respond([
+                'status' => 200,
+                'message' => 'User updated successfully'
+            ]);
+        } catch (\Exception $e) {
+            log_message('error', '[Update User Error] ' . $e->getMessage());
+            return $this->failServerError('Failed to update user');
         }
     }
 }

@@ -51,7 +51,7 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
 
     // --- Protected Routes (Require 'auth' filter) ---
 
-    // Get current user data
+    $routes->put('updateUser', 'AuthController::updateUser', ['filter' => 'auth']);
     $routes->get('me', 'AuthController::me', ['filter' => 'auth']);
 
     // Employee routes (CRUD)
@@ -73,20 +73,6 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
         'controller' => 'PositionController',
         'filter'     => 'auth'
     ]);
-
-
-    // Invoice routes with permission checks
-    /* $routes->get('invoice', 'InvoiceController::index', [
-        'filter' => 'auth,permission:viewInvoice'
-    ]);
-
-    $routes->post('invoice', 'InvoiceController::create', [
-        'filter' => 'auth,permission:createInvoice'
-    ]);
-
-    $routes->delete('invoice/(:num)', 'InvoiceController::delete/$1', [
-        'filter' => 'auth,permission:deleteInvoice'
-    ]); */
 });
 
 
