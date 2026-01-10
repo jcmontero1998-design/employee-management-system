@@ -142,7 +142,7 @@ const Employees = () => {
                     <td>
                       <EmployeeStatus status={emp.status} />
                     </td>
-                    <td className="text-end pe-3">
+                    <td className="text-end pe-3 action">
                       <button
                         className="btn btn-sm btn-primary me-2"
                         onClick={() => navigate(`/applicant/edit/${emp.id}`)}

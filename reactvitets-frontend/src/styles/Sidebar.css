@@ -22,6 +22,10 @@
       background-color: #f7f7f7;
     }
   }
+  li a,
+  li div.logout {
+    height: 41px !important;
+  }
 
   ul li button {
     .bi-chevron-left {
@@ -82,7 +86,7 @@
   }
   ul li.main-li a,
   ul li.main-li button {
-    height: 35px;
+    height: 41px !important;
   }
 
   .active-color {
@@ -152,7 +156,7 @@
   }
 }
 
-#sidebar ul li a.active {
+#sidebar ul li.active a.active {
   box-shadow: inset 3px 0 0 0 var(--accent-clr);
   a {
     color: var(--accent-clr);
@@ -230,7 +234,7 @@
 
 @media (max-width: 800px) {
   #sidebar {
-    height: 60px;
+    height: 40px;
     width: 100%;
     border-right: none;
     border-top: 1px solid var(--line-clr);
@@ -246,6 +250,7 @@
       grid-auto-flow: column;
       align-items: center;
       overflow-x: scroll;
+      justify-content: center;
     }
 
     ul li {
@@ -268,12 +273,12 @@
 
     ul li .sub-menu.show {
       position: fixed;
-      bottom: 60px;
+      bottom: 40px;
       left: 0;
       box-sizing: border-box;
-      height: 60px;
+      height: 40px;
       width: 100%;
-      background-color: var(--hover-clr);
+      background-color: var(--base-clr);
       border-top: 1px solid var(--line-clr);
       display: flex;
       justify-content: center;
@@ -305,6 +310,29 @@
     .container {
       border: none;
       padding: 0;
+    }
+    ul li.active a.active,
+    .active > button {
+      box-shadow: inset 0 -4px 0 0 var(--accent-clr);
+    }
+    /* Chevron rotation */
+    .bi-chevron-down {
+      display: inline-block;
+      transition: transform 0.3s ease;
+      transform: rotate(0deg);
+      /* closed (points left) */
+    }
+
+    .bi-chevron-down.open {
+      transform: rotate(180deg);
+      /* open (points down) */
+    }
+    ul li.main-li a,
+    ul li.main-li button {
+      height: 40px !important;
+    }
+    .main-li div {
+      height: 40px !important;
     }
   }
 }

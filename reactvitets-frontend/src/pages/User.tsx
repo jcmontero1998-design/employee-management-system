@@ -196,7 +196,7 @@ const Users = () => {
                 <tr key={user.id}>
                   <td>{formatFullname(user, "last_first_middle")}</td>
                   <td>{user.email}</td>
-                  <td className="text-end pe-3">
+                  <td className="text-end pe-3 action">
                     <button
                       className="btn btn-sm btn-primary me-2"
                       onClick={() => openEditModal(user)}

@@ -4,14 +4,14 @@ import "../styles/sidebar.css";
 import smallLogo from "../assets/images/react.svg";
 import { useAuth } from "../context/AuthContext";
 
-type SubMenuKey = "create" | "todo" | "admintable" | null;
+type SubMenuKey = "admintable" | null;
 
 export default function Sidebar() {
   const { logout } = useAuth();
+  const location = useLocation();
   const [isClosed, setIsClosed] = useState(false);
   const [openSubMenu, setOpenSubMenu] = useState<SubMenuKey>(null);
-
-  const location = useLocation();
+  const [activeTab, setActiveTab] = useState(location.pathname);
 
   const toggleSidebar = () => {
     setIsClosed((prev) => !prev);
@@ -22,16 +22,6 @@ export default function Sidebar() {
     setOpenSubMenu((prev) => (prev === key ? null : key));
     setIsClosed(false);
   };
-
-  // Determine if parent should be active based on current path
-  const isDashboardActive = location.pathname.startsWith("/dashboard");
-  const isEmployeeActive = location.pathname.startsWith("/employee");
-  const isApplicantActive = location.pathname.startsWith("/applicant");
-  const isAdminTable =
-    location.pathname.startsWith("/department") ||
-    location.pathname.startsWith("/position");
-  const isProfileActive = location.pathname.startsWith("/profile");
-  const isUserActive = location.pathname.startsWith("/user");
 
   return (
     <nav id="sidebar" className={isClosed ? "close" : ""}>
@@ -56,24 +46,33 @@ export default function Sidebar() {
             <i className="bi bi-list fs-5"></i>
           </button>
         </li>
-
         {/* Dashboard */}
-        <li className={`${isDashboardActive ? "active" : ""}`}>
+        <li
+          className={`${activeTab.startsWith("/dashboard") ? "active" : ""}`}
+          onClick={() => {
+            setActiveTab("/dashboard");
+            toggleSubMenu(null);
+          }}
+        >
           <NavLink to="/dashboard">
             {isClosed ? (
               <i
                 className={`bi bi-speedometer ${
-                  isDashboardActive ? "active-color" : ""
+                  activeTab.startsWith("/dashboard") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
                   className={`bi bi-speedometer ${
-                    isDashboardActive ? "active-color" : ""
+                    activeTab.startsWith("/dashboard") ? "active-color" : ""
                   }`}
                 ></i>
-                <span className={`${isDashboardActive ? "active-color" : ""}`}>
+                <span
+                  className={`${
+                    activeTab.startsWith("/dashboard") ? "active-color" : ""
+                  }`}
+                >
                   Dashboard
                 </span>
               </>
@@ -82,22 +81,32 @@ export default function Sidebar() {
         </li>
 
         {/* Applicant */}
-        <li className={`${isApplicantActive ? "active" : ""}`}>
-          <NavLink to="/applicant">
+        <li
+          className={`${activeTab.startsWith("/applicant") ? "active" : ""}`}
+          onClick={() => {
+            setActiveTab("/applicant");
+            toggleSubMenu(null);
+          }}
+        >
+          <NavLink to="/applicant" >
             {isClosed ? (
               <i
                 className={`bi bi-person-vcard-fill ${
-                  isApplicantActive ? "active-color" : ""
+                  activeTab.startsWith("/applicant") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
                   className={`bi bi-person-vcard-fill ${
-                    isApplicantActive ? "active-color" : ""
+                    activeTab.startsWith("/applicant") ? "active-color" : ""
                   }`}
                 ></i>
-                <span className={`${isApplicantActive ? "active-color" : ""}`}>
+                <span
+                  className={`${
+                    activeTab.startsWith("/applicant") ? "active-color" : ""
+                  }`}
+                >
                   Applicant
                 </span>
               </>
@@ -106,22 +115,32 @@ export default function Sidebar() {
         </li>
 
         {/* Employee */}
-        <li className={`${isEmployeeActive ? "active" : ""}`}>
+        <li
+          className={`${activeTab.startsWith("/employee") ? "active" : ""}`}
+          onClick={() => {
+            setActiveTab("/employee");
+            toggleSubMenu(null);
+          }}
+        >
           <NavLink to="/employee">
             {isClosed ? (
               <i
                 className={`bi bi-people-fill ${
-                  isEmployeeActive ? "active-color" : ""
+                  activeTab.startsWith("/employee") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
                   className={`bi bi-people-fill ${
-                    isEmployeeActive ? "active-color" : ""
+                    activeTab.startsWith("/employee") ? "active-color" : ""
                   }`}
                 ></i>
-                <span className={`${isEmployeeActive ? "active-color" : ""}`}>
+                <span
+                  className={`${
+                    activeTab.startsWith("/employee") ? "active-color" : ""
+                  }`}
+                >
                   Employee
                 </span>
               </>
@@ -130,33 +149,54 @@ export default function Sidebar() {
         </li>
 
         {/* Admin Table */}
-        <li className={`main-li ${isAdminTable ? "active" : ""}`}>
+        <li
+          className={`main-li ${
+            activeTab.startsWith("/admintable") ? "active" : ""
+          }`}
+          onClick={() => {
+            setActiveTab("/admintable");
+          }}
+        >
           <button
             className={`dropdown-btn ${
-              isAdminTable || openSubMenu === "admintable" ? "rotate" : ""
+              activeTab.startsWith("/admintable") &&
+              openSubMenu === "admintable"
+                ? "rotate"
+                : ""
             }`}
-            onClick={() => toggleSubMenu("admintable")}
+            onClick={() => {
+              toggleSubMenu("admintable");
+            }}
           >
             {isClosed ? (
               <i
                 className={`fa fa-th-list ${
-                  isAdminTable ? "active-color" : ""
+                  activeTab.startsWith("/admintable") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
                   className={`fa fa-th-list ${
-                    isAdminTable ? "active-color" : ""
+                    activeTab.startsWith("/admintable") ? "active-color" : ""
                   }`}
                 ></i>
-                <span className={`${isAdminTable ? "active-color" : ""}`}>
+                <span
+                  className={`${
+                    activeTab.startsWith("/admintable") ? "active-color" : ""
+                  }`}
+                >
                   Admin Table
                 </span>
                 <i
                   className={`bi bi-chevron-down fs-6 ${
-                    isAdminTable || openSubMenu === "admintable" ? "open" : ""
-                  } ${isAdminTable ? "active-color" : ""}`}
+                    activeTab.startsWith("/admintable") &&
+                    openSubMenu === "admintable"
+                      ? "open"
+                      : ""
+                  } ${
+                    activeTab.startsWith("/admintable") ? "active-color" : ""
+                  }`}
                 ></i>
               </>
             )}
@@ -164,7 +204,10 @@ export default function Sidebar() {
 
           <ul
             className={`sub-menu ${
-              isAdminTable || openSubMenu === "admintable" ? "show" : ""
+              activeTab.startsWith("/admintable") &&
+              openSubMenu === "admintable"
+                ? "show"
+                : ""
             }`}
           >
             <div>
@@ -189,22 +232,32 @@ export default function Sidebar() {
         </li>
 
         {/* Users */}
-        <li className={`${isUserActive ? "active" : ""}`}>
+        <li
+          className={`${activeTab.startsWith("/user") ? "active" : ""}`}
+          onClick={() => {
+            setActiveTab("/user");
+            toggleSubMenu(null);
+          }}
+        >
           <NavLink to="/user">
             {isClosed ? (
               <i
                 className={`fa fa-users ${
-                  isUserActive ? "active-color" : ""
+                  activeTab.startsWith("/user") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
                   className={`fa fa-users ${
-                    isUserActive ? "active-color" : ""
+                    activeTab.startsWith("/user") ? "active-color" : ""
                   }`}
                 ></i>
-                <span className={`${isUserActive ? "active-color" : ""}`}>
+                <span
+                  className={`${
+                    activeTab.startsWith("/user") ? "active-color" : ""
+                  }`}
+                >
                   Users
                 </span>
               </>
@@ -213,22 +266,32 @@ export default function Sidebar() {
         </li>
 
         {/* Profile */}
-        <li className={`${isProfileActive ? "active" : ""}`}>
+        <li
+          className={`${activeTab.startsWith("/profile") ? "active" : ""}`}
+          onClick={() => {
+            setActiveTab("/profile");
+            toggleSubMenu(null);
+          }}
+        >
           <NavLink to="/profile">
             {isClosed ? (
               <i
                 className={`fa fa-user-circle-o ${
-                  isProfileActive ? "active-color" : ""
+                  activeTab.startsWith("/profile") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
                   className={`fa fa-user-circle-o ${
-                    isProfileActive ? "active-color" : ""
+                    activeTab.startsWith("/profile") ? "active-color" : ""
                   }`}
                 ></i>
-                <span className={`${isProfileActive ? "active-color" : ""}`}>
+                <span
+                  className={`${
+                    activeTab.startsWith("/profile") ? "active-color" : ""
+                  }`}
+                >
                   Profile
                 </span>
               </>
@@ -238,8 +301,14 @@ export default function Sidebar() {
 
         <li>
           <div className="logout" onClick={logout}>
-            <i className="fa fa-power-off"></i>
-            <span>Logout</span>
+            {isClosed ? (
+              <i className="fa fa-power-off"></i>
+            ) : (
+              <>
+                <i className="fa fa-power-off"></i>
+                <span>Logout</span>
+              </>
+            )}
           </div>
         </li>
       </ul>

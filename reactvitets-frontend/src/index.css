@@ -48,7 +48,11 @@ body {
 .table-wrapper {
   border: 1px solid #dee2e6;
   border-radius: 12px;
-  overflow: hidden;
+  overflow: auto;
+
+  td.action{
+    text-wrap: nowrap;
+  }
 }
 
 /* 🔥 REMOVE bottom borders of last row */
@@ -192,4 +196,13 @@ footer {
 
 .loading-box {
   text-align: center;
+}
+
+@media (max-width: 800px) {
+  footer{
+    display: none;
+  }
+  .table-container{
+    position: unset;
+  }
 }
