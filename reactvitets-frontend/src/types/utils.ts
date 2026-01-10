@@ -1,14 +1,19 @@
-
-import type { Employee } from '../types/employee';
+interface Employee {
+  firstname: string;
+  middlename?: string;
+  lastname: string;
+  extension?: string;
+}
 
 export function formatFullname(
-  employee: Employee,
+  employee?: Employee,
   format:
     | "last_first_middle"
     | "first_middle_last"
     | "first_last"
     | "last_first" = "last_first_middle"
 ): string {
+  if (!employee) return "";
   const { firstname, middlename, lastname, extension } = employee;
   let fullname = "";
   switch (format) {
@@ -19,8 +24,8 @@ export function formatFullname(
       break;
     }
     case "first_last": {
-        fullname = `${firstname} ${lastname}`;
-        break;
+      fullname = `${firstname} ${lastname}`;
+      break;
     }
     case "last_first": {
       fullname = `${lastname}, ${firstname}`;

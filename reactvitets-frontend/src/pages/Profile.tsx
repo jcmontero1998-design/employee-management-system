@@ -26,7 +26,13 @@ const UserProfile = () => {
     },
   });
 
-  const { handleSubmit, reset, register, watch } = methods;
+  const {
+    handleSubmit,
+    reset,
+    register,
+    watch,
+    formState: { errors },
+  } = methods;
 
   useEffect(() => {
     if (fetchOnce.current) return; // prevent double fetch
@@ -52,7 +58,7 @@ const UserProfile = () => {
         setUser(null);
       })
       .finally(() => {
-        setLoading(false)
+        setLoading(false);
       });
   }, [navigate, reset]);
 
@@ -61,13 +67,13 @@ const UserProfile = () => {
   // =========================
 
   const onSubmit: SubmitHandler<Profile> = async (data) => {
-     if (!user) return; // safety check
+    if (!user) return; // safety check
     setSaving(true);
     try {
-     await api.put(`/updateUser`, data, {
-      headers: { "Content-Type": "application/json" },
-      withCredentials: true, // send cookies
-    });
+      await api.put(`/updateUser`, data, {
+        headers: { "Content-Type": "application/json" },
+        withCredentials: true, // send cookies
+      });
       navigate(`/profile`);
       reset();
     } catch (error) {
@@ -84,10 +90,7 @@ const UserProfile = () => {
 
   return (
     <>
-      <PageHeader
-        title={"User Profile"}
-        showButton={false}
-      />
+      <PageHeader title={"User Profile"} showButton={false} />
       <div className="card shadow-sm">
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)} className="card-body">
@@ -95,7 +98,7 @@ const UserProfile = () => {
               <label className="form-label fw-bold">Email</label>
               <input
                 className="form-control"
-                autoComplete="off"
+                autoComplete="new-email"
                 type="email"
                 {...register("email", {
                   required: "Email is required",
@@ -105,6 +108,9 @@ const UserProfile = () => {
                   },
                 })}
               />
+              {errors.email && (
+                <small className="text-danger">{errors.email.message}</small>
+              )}
             </div>
 
             <div className="col-md-4 mb-2">
@@ -112,6 +118,7 @@ const UserProfile = () => {
                 name="password"
                 label="Password"
                 type="password"
+                autocomplete="new-password"
                 placeholder="Leave blank if not changing"
               />
             </div>
@@ -121,6 +128,7 @@ const UserProfile = () => {
                 name="confirmPassword"
                 label="Confirm Password"
                 type="password"
+                autocomplete="new-password"
                 placeholder="Leave blank if not changing"
                 rules={{
                   validate: (value) => {

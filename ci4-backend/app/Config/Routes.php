@@ -51,7 +51,8 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
 
     // --- Protected Routes (Require 'auth' filter) ---
 
-    $routes->put('updateUser', 'AuthController::updateUser', ['filter' => 'auth']);
+    $routes->put('updateUser/(:num)?', 'AuthController::updateUser/$1', ['filter' => 'auth']);
+    $routes->get('user', 'AuthController::index', ['filter' => 'auth']);
     $routes->get('me', 'AuthController::me', ['filter' => 'auth']);
 
     // Employee routes (CRUD)

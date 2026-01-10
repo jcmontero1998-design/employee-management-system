@@ -18,6 +18,44 @@ class AuthController extends BaseController
         $this->userModel = new UserModel();
     }
 
+    public function index()
+    {
+        helper('jwt_helper');
+
+        $allowedSortFields = ['email', 'lastname', 'firstname', 'middlename'];
+        $page       = (int)($this->request->getGet('page') ?? 1);
+        $perPage    = (int)($this->request->getGet('perPage') ?? 10);
+        $search = trim((string) ($this->request->getGet('search') ?? ''));
+        $sortField = $this->request->getGet('sortField') ?? 'id';
+        $sortField = in_array($sortField, $allowedSortFields, true)
+            ? $sortField
+            : 'id';
+        $sortOrder = strtoupper($this->request->getGet('sortOrder') ?? 'ASC');
+        $sortOrder = $sortOrder === 'DESC' ? 'DESC' : 'ASC';
+
+        $token = $this->request->getCookie('access_token');
+        $user = decodeAccessToken($token);
+        // ---- Query Builder (SQL-safe) ----
+        $result = $this->userModel->getUsers([
+            'search'    => $search,
+            'page'      => $page,
+            'perPage'   => $perPage,
+            'sortField' => $sortField,
+            'sortOrder' => $sortOrder,
+            'user_id'   => $user->sub,
+        ]);
+
+        // XSS-safe output
+        array_walk_recursive($result['data'], function (&$value) {
+            if (is_string($value)) {
+                $value = esc($value);
+            }
+        });
+
+        return $this->respond($result);
+    }
+
+
     public function login()
     {
         helper('jwt_helper');
@@ -242,14 +280,14 @@ class AuthController extends BaseController
         }
     }
 
-    public function updateUser()
+    public function updateUser($id = null)
     {
         helper('jwt_helper');
         $token = $this->request->getCookie('access_token');
         $user = decodeAccessToken($token);
         $userModel = $this->userModel;
 
-        $id = $user->sub; #user ID
+        $id = $id ? $id : $user->sub; #user ID
         // Parse JSON request
         $data = $this->request->getJSON(true);
 

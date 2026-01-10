@@ -31,6 +31,7 @@ export default function Sidebar() {
     location.pathname.startsWith("/department") ||
     location.pathname.startsWith("/position");
   const isProfileActive = location.pathname.startsWith("/profile");
+  const isUserActive = location.pathname.startsWith("/user");
 
   return (
     <nav id="sidebar" className={isClosed ? "close" : ""}>
@@ -138,14 +139,14 @@ export default function Sidebar() {
           >
             {isClosed ? (
               <i
-                className={`bi bi-people-fill ${
+                className={`fa fa-th-list ${
                   isAdminTable ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
-                  className={`bi bi-people-fill ${
+                  className={`fa fa-th-list ${
                     isAdminTable ? "active-color" : ""
                   }`}
                 ></i>
@@ -187,19 +188,43 @@ export default function Sidebar() {
           </ul>
         </li>
 
+        {/* Users */}
+        <li className={`${isUserActive ? "active" : ""}`}>
+          <NavLink to="/user">
+            {isClosed ? (
+              <i
+                className={`fa fa-users ${
+                  isUserActive ? "active-color" : ""
+                }`}
+              ></i>
+            ) : (
+              <>
+                <i
+                  className={`fa fa-users ${
+                    isUserActive ? "active-color" : ""
+                  }`}
+                ></i>
+                <span className={`${isUserActive ? "active-color" : ""}`}>
+                  Users
+                </span>
+              </>
+            )}
+          </NavLink>
+        </li>
+
         {/* Profile */}
         <li className={`${isProfileActive ? "active" : ""}`}>
           <NavLink to="/profile">
             {isClosed ? (
               <i
-                className={`bi bi-person-circle ${
+                className={`fa fa-user-circle-o ${
                   isProfileActive ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
-                  className={`bi bi-person-circle ${
+                  className={`fa fa-user-circle-o ${
                     isProfileActive ? "active-color" : ""
                   }`}
                 ></i>
@@ -213,7 +238,7 @@ export default function Sidebar() {
 
         <li>
           <div className="logout" onClick={logout}>
-            <i className="bi bi-power"></i>
+            <i className="fa fa-power-off"></i>
             <span>Logout</span>
           </div>
         </li>

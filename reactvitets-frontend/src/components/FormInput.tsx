@@ -11,6 +11,7 @@ type FormInputProps<T extends FieldValues> = {
   name: Path<T>;
   label: string;
   type?: string;
+  autocomplete?: string;
   placeholder?: string;
   required?: boolean | string;
   register?: UseFormRegister<T>;
@@ -23,6 +24,7 @@ export default function FormInput<T extends FieldValues>({
   label,
   type = "text",
   placeholder = "",
+  autocomplete = "",
   required = false,
   register: propRegister,
   errors: propErrors,
@@ -58,6 +60,7 @@ export default function FormInput<T extends FieldValues>({
       <input
         type={type}
         placeholder={placeholder}
+        autoComplete={autocomplete}
         className={`form-control ${error ? "is-invalid" : ""}`}
         {...register(name, validationRules)}
       />

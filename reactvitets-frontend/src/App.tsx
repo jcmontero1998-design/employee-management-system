@@ -13,6 +13,7 @@ import Applicant from "./pages/Applicant/Index";
 import ApplicantForm from "./pages/Applicant/Form";
 import Department from "./pages/Department";
 import Position from "./pages/Position";
+import User from "./pages/User";
 
 function App() {
   const { user } = useAuth();
@@ -108,6 +109,15 @@ function App() {
             element={
               <RequirePermission permission="viewPosition">
                 <Position />
+              </RequirePermission>
+            }
+          />
+          {/* Users */}
+          <Route
+            path="/user"
+            element={
+              <RequirePermission permission="viewUser">
+                <User />
               </RequirePermission>
             }
           />
