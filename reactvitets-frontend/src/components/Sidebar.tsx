@@ -4,15 +4,32 @@ import "../styles/sidebar.css";
 import smallLogo from "../assets/images/react.svg";
 import { useAuth } from "../context/AuthContext";
 
-type SubMenuKey = "admintable" | null;
+type SubMenuKey = string | null;
+const allowedKeys: SubMenuKey[] = ["admintable", "configuration", null];
+const groupSidebar = {
+  admintable: ["department", "position"],
+  configuration: ["user", "profile", "userpermission"],
+};
+
+function getGroupKeyBySubItem(subItem: string): string | undefined {
+  return Object.entries(groupSidebar).find(([, subItems]) =>
+    subItems.includes(subItem)
+  )?.[0]; // return the key, or undefined if not found
+}
 
 export default function Sidebar() {
   const { logout } = useAuth();
   const location = useLocation();
   const [isClosed, setIsClosed] = useState(false);
-  const [openSubMenu, setOpenSubMenu] = useState<SubMenuKey>(null);
-  const [activeTab, setActiveTab] = useState(location.pathname);
-
+  const activeGroup = getGroupKeyBySubItem(location.pathname.split("/").filter(Boolean)[0]);
+  const [activeTab, setActiveTab] = useState<string>(
+    activeGroup !== undefined ? "/" + activeGroup : location.pathname
+  );
+  const [openSubMenu, setOpenSubMenu] = useState<SubMenuKey>(
+    allowedKeys.includes(activeGroup as SubMenuKey)
+      ? (activeGroup as SubMenuKey)
+      : null
+  );
   const toggleSidebar = () => {
     setIsClosed((prev) => !prev);
     setOpenSubMenu(null);
@@ -88,7 +105,7 @@ export default function Sidebar() {
             toggleSubMenu(null);
           }}
         >
-          <NavLink to="/applicant" >
+          <NavLink to="/applicant">
             {isClosed ? (
               <i
                 className={`bi bi-person-lines-fill ${
@@ -216,6 +233,7 @@ export default function Sidebar() {
                   to="/department"
                   className={({ isActive }) => (isActive ? "sub-active" : "")}
                 >
+                  <i className="fa fa-circle-o" aria-hidden="true"></i>
                   Department
                 </NavLink>
               </li>
@@ -224,6 +242,7 @@ export default function Sidebar() {
                   to="/position"
                   className={({ isActive }) => (isActive ? "sub-active" : "")}
                 >
+                  <i className="fa fa-circle-o" aria-hidden="true"></i>
                   Position
                 </NavLink>
               </li>
@@ -231,72 +250,98 @@ export default function Sidebar() {
           </ul>
         </li>
 
-        {/* Users */}
+        {/* Configuration */}
         <li
-          className={`${activeTab.startsWith("/user") ? "active" : ""}`}
+          className={`main-li ${
+            activeTab.startsWith("/configuration") ? "active" : ""
+          }`}
           onClick={() => {
-            setActiveTab("/user");
-            toggleSubMenu(null);
+            setActiveTab("/configuration");
           }}
         >
-          <NavLink to="/user">
+          <button
+            className={`dropdown-btn ${
+              activeTab.startsWith("/configuration") &&
+              openSubMenu === "configuration"
+                ? "rotate"
+                : ""
+            }`}
+            onClick={() => {
+              toggleSubMenu("configuration");
+            }}
+          >
             {isClosed ? (
               <i
-                className={`fa fa-users ${
-                  activeTab.startsWith("/user") ? "active-color" : ""
+                className={`fa fa-cogs ${
+                  activeTab.startsWith("/configuration") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
-                  className={`fa fa-users ${
-                    activeTab.startsWith("/user") ? "active-color" : ""
+                  className={`fa fa-cogs ${
+                    activeTab.startsWith("/configuration") ? "active-color" : ""
                   }`}
                 ></i>
                 <span
                   className={`${
-                    activeTab.startsWith("/user") ? "active-color" : ""
+                    activeTab.startsWith("/configuration") ? "active-color" : ""
                   }`}
                 >
-                  Users
+                  Configuration
                 </span>
+                <i
+                  className={`bi bi-chevron-down fs-6 ${
+                    activeTab.startsWith("/configuration") &&
+                    openSubMenu === "configuration"
+                      ? "open"
+                      : ""
+                  } ${
+                    activeTab.startsWith("/configuration") ? "active-color" : ""
+                  }`}
+                ></i>
               </>
             )}
-          </NavLink>
-        </li>
+          </button>
 
-        {/* Profile */}
-        <li
-          className={`${activeTab.startsWith("/profile") ? "active" : ""}`}
-          onClick={() => {
-            setActiveTab("/profile");
-            toggleSubMenu(null);
-          }}
-        >
-          <NavLink to="/profile">
-            {isClosed ? (
-              <i
-                className={`fa fa-user-circle-o ${
-                  activeTab.startsWith("/profile") ? "active-color" : ""
-                }`}
-              ></i>
-            ) : (
-              <>
-                <i
-                  className={`fa fa-user-circle-o ${
-                    activeTab.startsWith("/profile") ? "active-color" : ""
-                  }`}
-                ></i>
-                <span
-                  className={`${
-                    activeTab.startsWith("/profile") ? "active-color" : ""
-                  }`}
+          <ul
+            className={`sub-menu ${
+              activeTab.startsWith("/configuration") &&
+              openSubMenu === "configuration"
+                ? "show"
+                : ""
+            }`}
+          >
+            <div>
+              <li>
+                <NavLink
+                  to="/user"
+                  className={({ isActive }) => (isActive ? "sub-active" : "")}
                 >
-                  Profile
-                </span>
-              </>
-            )}
-          </NavLink>
+                  <i className={`fa fa-users`}></i>
+                  <span>Users</span>
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/profile"
+                  className={({ isActive }) => (isActive ? "sub-active" : "")}
+                >
+                  <i className={`fa fa-user-circle-o`}></i>
+                  <span>Profile</span>
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/userpermission"
+                  className={({ isActive }) => (isActive ? "sub-active" : "")}
+                >
+                  <i className={`fa fa-key`}></i>
+                  <span>User Permission</span>
+                </NavLink>
+              </li>
+            </div>
+          </ul>
         </li>
 
         <li>

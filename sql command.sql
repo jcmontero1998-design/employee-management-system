@@ -8,4 +8,4 @@ CREATE TABLE refresh_tokens (
 );
 
 INSERT INTO users (email, password, permissions) 
-VALUES ('admin@example.com', '$2y$10$M8s/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL/q/qiCCEYd0MW', '["viewInvoice", "createInvoice"]');
+VALUES ('admin@example.com', '$2y$10$M8s/PJ0TSkVVupkYRUGyT.mHQhEi.3RrECR6ncCL/q/qiCCEYd0MW', '["viewEmployee","updateEmployee", "createEmployee", "viewApplicant","updateApplicant", "createApplicant", "viewDepartment","updateDepartment", "createDepartment", "viewPosition","updatePosition", "createPosition", "viewProfile","updateProfile", "createProfile", "viewUser","updateUser", "createUser", "viewPermission","updatePermission", "createPermission"]');

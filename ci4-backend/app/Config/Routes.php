@@ -75,6 +75,11 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
         'controller' => 'PositionController',
         'filter'     => 'auth'
     ]);
+
+    $routes->resource('permission', [
+        'controller' => 'UserPermissionController',
+        'filter'     => 'auth'
+    ]);
 });
 
 

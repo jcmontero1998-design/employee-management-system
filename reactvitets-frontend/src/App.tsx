@@ -14,11 +14,12 @@ import ApplicantForm from "./pages/Applicant/Form";
 import Department from "./pages/Department";
 import Position from "./pages/Position";
 import User from "./pages/User";
+import UserPermission from "./pages/UserPermission/Index";
+import UserPermissionForm from "./pages/UserPermission/Form";
 
 function App() {
   const { user } = useAuth();
- 
-  
+
   return (
     <Routes>
       {/* 1. The Root Redirect Logic */}
@@ -122,12 +123,37 @@ function App() {
             }
           />
 
-         {/* Profile */}
+          {/* Profile */}
           <Route
             path="/profile"
             element={
               <RequirePermission permission="viewProfile">
                 <Profile />
+              </RequirePermission>
+            }
+          />
+          {/* User Permission */}
+          <Route
+            path="/userpermission"
+            element={
+              <RequirePermission permission="viewPermission">
+                <UserPermission />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="/userpermission/create"
+            element={
+              <RequirePermission permission="createPermission">
+                <UserPermissionForm />
+              </RequirePermission>
+            }
+          />
+          <Route
+            path="/userpermission/edit/:id"
+            element={
+              <RequirePermission permission="updatePermission">
+                <UserPermissionForm />
               </RequirePermission>
             }
           />

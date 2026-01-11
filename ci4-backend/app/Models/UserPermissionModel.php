@@ -10,6 +10,7 @@ class UserPermissionModel extends Model
     protected $primaryKey = 'id';
 
     protected $allowedFields = [
+        'name',
         'permissions',
         'status'
     ];
