@@ -97,7 +97,7 @@ const Departments = () => {
       })
       .catch((err) => {
         if (err.name !== "CanceledError") {
-          console.error(err);
+          if (import.meta.env.DEV) console.error(err);
           setError("Failed to load departments");
         }
       })
@@ -156,7 +156,7 @@ const Departments = () => {
       setModalShow(false); // close modal after save
       fetchData();
     } catch (err: unknown) {
-      console.error(err);
+      if (import.meta.env.DEV) console.error(err);
       setModalError(
         err instanceof Error
           ? err.message
@@ -187,7 +187,7 @@ const Departments = () => {
       setDeleteModalShow(false);
       fetchData();
     } catch (err) {
-      console.error(err);
+      if (import.meta.env.DEV) console.error(err);
       alert("Failed to delete department");
     } finally {
       setDeleteSaving(false);

@@ -10,6 +10,11 @@ import PageHeader from "../components/PageHeader";
 import FormInput from "../components/FormInput";
 import { formatFullname } from "../types/utils";
 
+type LoginPayload = {
+  email: string;
+  password?: string;
+};
+
 type UserForm = {
   email: string;
   password: string;
@@ -50,7 +55,7 @@ const Users = () => {
   /* modal state */
   const [modalShow, setModalShow] = useState(false);
   const [modalVisible, setModalVisible] = useState(false);
-  const [editingDepartment, setEditingDepartment] = useState<User | null>(null);
+  const [editingUser, setEditingUser] = useState<User | null>(null);
   const [modalSaving, setModalSaving] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
 
@@ -89,7 +94,7 @@ const Users = () => {
       })
       .catch((err) => {
         if (err.name !== "CanceledError") {
-          console.error(err);
+          if (import.meta.env.DEV) console.error(err);
           setError("Failed to load users");
         }
       })
@@ -113,7 +118,7 @@ const Users = () => {
 
   /* Open Edit Modal */
   const openEditModal = (user: User) => {
-    setEditingDepartment(user);
+    setEditingUser(user);
     reset({ email: user.email });
     setModalError(null);
     setModalShow(true);
@@ -132,8 +137,15 @@ const Users = () => {
     setModalError(null);
 
     try {
-      if (editingDepartment) {
-        await api.put(`/updateUser/${editingDepartment.id}`, data);
+      if (editingUser) {
+        const payload: LoginPayload = {
+          email: data.email,
+        };
+        if (data.password && data.password.trim() !== "") {
+          payload.password = data.password;
+        }
+
+        await api.put(`/updateUser/${editingUser.id}`, payload);
       } else {
         setModalError("No User Data");
         return;
@@ -141,8 +153,8 @@ const Users = () => {
       setModalShow(false); // close modal after save
       fetchData();
     } catch (err: unknown) {
-      console.error(err);
-      setModalShow(false);
+      if (import.meta.env.DEV) console.error(err);
+      setModalError("Failed to save user");
       setModalSaving(false);
       fetchData();
     } finally {
@@ -159,7 +171,7 @@ const Users = () => {
 
   return (
     <>
-      <PageHeader title="Users" buttonLabel="Add User" showButton={false} />
+      <PageHeader title="Users" buttonLabel="Users" showButton={false} />
 
       <TableControls
         search={search}
@@ -236,7 +248,7 @@ const Users = () => {
               <div className="modal-content">
                 <div className="modal-header">
                   <h5 className="modal-title">
-                    {editingDepartment ? "Edit Department" : "Add Department"}
+                    {editingUser ? "Edit Users" : "Add Users"}
                   </h5>
                   <button
                     type="button"
@@ -330,7 +342,6 @@ const Users = () => {
           </div>
         </>
       )}
-
     </>
   );
 };

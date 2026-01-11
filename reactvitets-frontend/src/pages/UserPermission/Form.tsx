@@ -58,7 +58,7 @@ const UserPermissionForm = () => {
           reset({ name: permissionsData.name, status: permissionsData.status });
         }
       } catch (err) {
-        console.error("Failed to fetch permissions", err);
+        if (import.meta.env.DEV) console.error("Failed to fetch permissions", err);
       } finally {
         setLoading(false);
       }
@@ -105,7 +105,7 @@ const UserPermissionForm = () => {
       }
       navigate("/userpermission"); // redirect after success
     } catch (err) {
-      console.error("Failed to save permissions", err);
+      if (import.meta.env.DEV) console.error("Failed to save permissions", err);
       alert("Failed to save permissions. Check console for details.");
     } finally {
       setSaving(false);

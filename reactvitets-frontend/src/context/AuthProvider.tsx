@@ -44,7 +44,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       const res = await api.post("/login", { email, password, remember });
       setUser(res.data.user); // use response from login
     } catch (err) {
-      console.error("Login failed", err);
+      if (import.meta.env.DEV) console.error("Login failed", err);
       setUser(null);
       setReady(true);
     } finally {
@@ -59,7 +59,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(null);
       setReady(true);
     } catch (err) {
-      console.error("Logout failed", err);
+      if (import.meta.env.DEV) console.error("Logout failed", err);
       setUser(null);
       setReady(true);
     } finally {

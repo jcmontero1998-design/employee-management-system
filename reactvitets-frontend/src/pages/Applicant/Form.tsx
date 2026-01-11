@@ -160,7 +160,7 @@ const EmployeeForm = () => {
       }
       navigate(`/applicant/edit/${id}`);
     } catch (error) {
-      console.log("Update failed:", error);
+      if (import.meta.env.DEV) console.log("Update failed:", error);
       reset();
     } finally {
       setSaving(false);

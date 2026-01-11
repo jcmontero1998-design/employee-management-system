@@ -76,7 +76,7 @@ const Positions = () => {
   const fetchData = useCallback(() => {
     setError(null);
     triggerLoading();
-    
+
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
@@ -101,7 +101,7 @@ const Positions = () => {
       })
       .catch((err) => {
         if (err.name !== "CanceledError") {
-          console.error(err);
+          if (import.meta.env.DEV) console.error(err);
           setError("Failed to load positions");
         }
       })
@@ -135,7 +135,7 @@ const Positions = () => {
           : [];
         setDepartments(data);
       } catch (err) {
-        console.error("Failed to load departments:", err);
+        if (import.meta.env.DEV) console.error("Failed to load departments:", err);
         setDepartments([]);
       } finally {
         setLoading(false);
@@ -196,7 +196,7 @@ const Positions = () => {
       setModalShow(false);
       fetchData();
     } catch (err: unknown) {
-      console.error(err);
+      if (import.meta.env.DEV) console.error(err);
 
       if (err instanceof Error) {
         setModalError(err.message);
@@ -229,7 +229,7 @@ const Positions = () => {
       setDeleteModalShow(false);
       fetchData();
     } catch (err) {
-      console.error(err);
+      if (import.meta.env.DEV) console.error(err);
       alert("Failed to delete position");
     } finally {
       setDeleteSaving(false);

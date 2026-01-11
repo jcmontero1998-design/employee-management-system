@@ -58,7 +58,7 @@ const UserPermission = () => {
       })
       .catch((err) => {
         if (err.name !== "CanceledError") {
-          console.error(err);
+          if (import.meta.env.DEV) console.error(err);
           setError("Failed to load permission");
         }
       })

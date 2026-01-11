@@ -39,7 +39,7 @@ export default function WorkDetails() {
           : [];
         setDepartments(data);
       } catch (err) {
-        console.error("Failed to load departments:", err);
+        if (import.meta.env.DEV) console.error("Failed to load departments:", err);
         setDepartments([]);
       } finally {
         setLoadingDepartments(false);
@@ -67,7 +67,7 @@ export default function WorkDetails() {
           : [];
         setPositions(data);
       } catch (err) {
-        console.error("Failed to load positions:", err);
+        if (import.meta.env.DEV) console.error("Failed to load positions:", err);
         setPositions([]);
       } finally {
         setLoadingPositions(false);
