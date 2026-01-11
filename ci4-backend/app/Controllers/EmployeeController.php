@@ -154,4 +154,9 @@ class EmployeeController extends BaseController
         $this->model->delete($id);
         return $this->respondDeleted(['message' => 'Employee deleted']);
     }
+
+    public function getTotal()
+    {
+        return $this->respond($this->model->getTotal());
+    }
 }

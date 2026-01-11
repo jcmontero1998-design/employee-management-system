@@ -63,4 +63,21 @@ class EmployeeModel extends Model
     {
         return $this->where('id', $userId)->first();
     }
+
+    public function getTotal()
+    {
+        $builder = $this->db->table('employees');
+
+        $builder->select([
+            "COUNT(CASE WHEN status = 'hired' THEN 1 END) AS total_employees",
+            "COUNT(CASE WHEN status = 'onboarding' THEN 1 END) AS total_applicants",
+        ]);
+
+        $result = $builder->get()->getRowArray();
+
+        return [
+            'total_employees'  => (int) $result['total_employees'],
+            'total_applicants' => (int) $result['total_applicants'],
+        ];
+    }
 }

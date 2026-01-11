@@ -152,7 +152,11 @@ const Positions = () => {
   /* Open Add/Edit Modal */
   const openAddModal = () => {
     setEditingPosition(null);
-    reset();
+    reset({
+      name: "",
+      department_id: null,
+      status: "active",
+    });
     setModalError(null);
 
     setModalShow(true); // mount modal
@@ -355,57 +359,62 @@ const Positions = () => {
                     onClick={closeModal}
                   ></button>
                 </div>
-                 <FormProvider {...methods}>
-                   <form onSubmit={handleSubmit(onSubmit)}>
-                  <div className="modal-body">
-                    {modalError && <p className="text-danger">{modalError}</p>}
-                    <div className="mb-3">
-                      <FormInput<PositionForm> name="name" label="Name" required="Name is required" />
+                <FormProvider {...methods}>
+                  <form onSubmit={handleSubmit(onSubmit)}>
+                    <div className="modal-body">
+                      {modalError && (
+                        <p className="text-danger">{modalError}</p>
+                      )}
+                      <div className="mb-3">
+                        <FormInput<PositionForm>
+                          name="name"
+                          label="Name"
+                          required="Name is required"
+                        />
+                      </div>
+                      <div className="mb-3">
+                        <FormSelect<PositionForm, number>
+                          name="department_id"
+                          label="Department"
+                          control={control}
+                          options={departmentOptions}
+                          placeholder={
+                            loading
+                              ? "Loading departments..."
+                              : "Select department"
+                          }
+                          disabled={loading}
+                          rules={{ required: "Department is required" }}
+                        />
+                      </div>
+                      <div className="mb-3">
+                        <FormSelect
+                          name="status"
+                          label="Status"
+                          control={control}
+                          options={statusOptions}
+                        />
+                      </div>
                     </div>
-                    <div className="mb-3">
-                      <FormSelect<PositionForm, number>
-                        name="department_id"
-                        label="Department"
-                        control={control}
-                        options={departmentOptions}
-                        placeholder={
-                          loading
-                            ? "Loading departments..."
-                            : "Select department"
-                        }
-                        disabled={loading}
-                        rules={{ required: "Department is required" }}
-                      />
+                    <div className="modal-footer">
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={closeModal}
+                        disabled={modalSaving}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="btn btn-primary"
+                        disabled={modalSaving}
+                      >
+                        {modalSaving ? "Saving..." : "Save"}
+                      </button>
                     </div>
-                    <div className="mb-3">
-                      <FormSelect
-                        name="status"
-                        label="Status"
-                        control={control}
-                        options={statusOptions}
-                      />
-                    </div>
-                  </div>
-                  <div className="modal-footer">
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={closeModal}
-                      disabled={modalSaving}
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      className="btn btn-primary"
-                      disabled={modalSaving}
-                    >
-                      {modalSaving ? "Saving..." : "Save"}
-                    </button>
-                  </div>
-                </form>
-                 </FormProvider>
-               
+                  </form>
+                </FormProvider>
               </div>
             </div>
           </div>

@@ -60,6 +60,7 @@ $routes->group('api', ['namespace' => 'App\Controllers'], function ($routes) {
         'controller' => 'EmployeeController',
         'filter'     => 'auth'
     ]);
+    $routes->get('dashboardTotal', 'EmployeeController::getTotal', ['filter' => 'auth']);
 
     $routes->resource('applicant', [
         'controller' => 'ApplicantController',

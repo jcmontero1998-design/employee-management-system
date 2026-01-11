@@ -91,14 +91,14 @@ export default function Sidebar() {
           <NavLink to="/applicant" >
             {isClosed ? (
               <i
-                className={`bi bi-person-vcard-fill ${
+                className={`bi bi-person-lines-fill ${
                   activeTab.startsWith("/applicant") ? "active-color" : ""
                 }`}
               ></i>
             ) : (
               <>
                 <i
-                  className={`bi bi-person-vcard-fill ${
+                  className={`bi bi-person-lines-fill ${
                     activeTab.startsWith("/applicant") ? "active-color" : ""
                   }`}
                 ></i>

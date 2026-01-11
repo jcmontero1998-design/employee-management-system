@@ -27,7 +27,7 @@ body {
   background-color: var(--base-clr);
   color: var(--text-clr);
   /*  display: grid; */
-  grid-template-columns: auto 1fr;
+  /* grid-template-columns: auto 1fr; */
 }
 
 .main-div {
@@ -65,7 +65,7 @@ body {
 
 .table-container {
   position: relative;
-  z-index: 9999;
+ /*  z-index: 9999; */
   max-width: 100% !important;
 }
 

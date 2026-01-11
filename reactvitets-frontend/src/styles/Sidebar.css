@@ -232,6 +232,14 @@
   background-color: var(--hover-clr);
 }
 
+@media (max-width: 450px) {
+  #sidebar {
+    > ul {
+      justify-content: start !important;
+    }
+  }
+}
+
 @media (max-width: 800px) {
   #sidebar {
     height: 40px;
@@ -242,6 +250,8 @@
     position: fixed;
     top: unset;
     bottom: 0;
+    overflow-x: auto;
+    z-index: 1;
 
     > ul {
       padding: 0;
