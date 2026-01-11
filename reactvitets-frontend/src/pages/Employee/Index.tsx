@@ -32,6 +32,7 @@ const Employees = () => {
   };
 
   const fetchData = useCallback(() => {
+    triggerLoading();
     setError(null);
 
     if (abortControllerRef.current) {

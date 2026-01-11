@@ -63,6 +63,7 @@ const Users = () => {
 
   const fetchData = useCallback(() => {
     setError(null);
+    triggerLoading();
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();

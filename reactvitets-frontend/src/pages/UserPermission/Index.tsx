@@ -32,6 +32,7 @@ const UserPermission = () => {
 
   const fetchData = useCallback(() => {
     setError(null);
+    triggerLoading();
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
