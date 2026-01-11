@@ -1,24 +1,29 @@
 import api from "../api";
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useForm, FormProvider } from "react-hook-form";
+import { formatFullname } from "../types/utils";
+import type { Permission, PermissionResponse } from "../types/permission";
 import type { User } from "../types/user";
 import type { Sort } from "../types/sort";
+import type { Option } from "../components/FormSelect";
 import Pagination from "../components/Pagination";
 import TableControls from "../components/TableControls";
 import LoadingPage from "../components/LoadingPage";
 import PageHeader from "../components/PageHeader";
 import FormInput from "../components/FormInput";
-import { formatFullname } from "../types/utils";
+import FormSelect from "../components/FormSelect";
 
 type LoginPayload = {
   email: string;
   password?: string;
+  user_group_id: number;
 };
 
 type UserForm = {
   email: string;
   password: string;
   confirmPassword: string;
+  user_group_id: number;
 };
 
 const Users = () => {
@@ -26,6 +31,7 @@ const Users = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [initialLoad, setInitialLoad] = useState(true);
+  const [permission, setPermission] = useState<Permission[]>([]);
 
   // Central React Hook Form instance for modal
   const methods = useForm<UserForm>({
@@ -43,6 +49,7 @@ const Users = () => {
     register,
     watch,
     formState: { errors },
+    control,
   } = methods;
 
   const [page, setPage] = useState(1);
@@ -58,8 +65,42 @@ const Users = () => {
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [modalSaving, setModalSaving] = useState(false);
   const [modalError, setModalError] = useState<string | null>(null);
+  const fetchOnce = useRef(false);
 
   const abortControllerRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    if (fetchOnce.current) return; // prevent double fetch
+    fetchOnce.current = true;
+    const fetchPermissions = async () => {
+      try {
+        setLoading(true);
+        const res = await api.get<PermissionResponse>("/permission", {
+          params: {
+            status: "active",
+          },
+        });
+
+        // Now res.data.data exists
+        const permission = Array.isArray(res.data.data) ? res.data.data : [];
+
+        setPermission(permission);
+      } catch (err) {
+        if (import.meta.env.DEV)
+          console.error("Failed to load permission:", err);
+        setPermission([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPermissions();
+  }, []);
+
+  const permissionOptions: Option<number>[] = permission.map((val) => ({
+    label: val.name,
+    value: val.id ?? 0, // fallback to 0 if undefined
+  }));
 
   const triggerLoading = () => {
     setLoading(true);
@@ -68,7 +109,6 @@ const Users = () => {
 
   const fetchData = useCallback(() => {
     setError(null);
-    triggerLoading();
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -130,7 +170,6 @@ const Users = () => {
     setTimeout(() => setModalShow(false), 300);
   };
 
-  /* Save department */
   const onSubmit = async (data: UserForm) => {
     triggerLoading();
     setModalSaving(true);
@@ -140,6 +179,7 @@ const Users = () => {
       if (editingUser) {
         const payload: LoginPayload = {
           email: data.email,
+          user_group_id: data.user_group_id,
         };
         if (data.password && data.password.trim() !== "") {
           payload.password = data.password;
@@ -201,6 +241,7 @@ const Users = () => {
               <tr>
                 <th onClick={() => handleSort("name")}>Name</th>
                 <th onClick={() => handleSort("name")}>Email</th>
+                <th onClick={() => handleSort("name")}>Permission</th>
                 <th className="text-end pe-3">Actions</th>
               </tr>
             </thead>
@@ -209,6 +250,7 @@ const Users = () => {
                 <tr key={user.id}>
                   <td>{formatFullname(user, "last_first_middle")}</td>
                   <td>{user.email}</td>
+                  <td>{user.permission_name}</td>
                   <td className="text-end pe-3 action">
                     <button
                       className="btn btn-sm btn-primary me-2"
@@ -287,6 +329,22 @@ const Users = () => {
                             {errors.email.message}
                           </small>
                         )}
+                      </div>
+
+                      <div className="col-md-8 mb-2">
+                        <FormSelect<UserForm, number>
+                          name="user_group_id"
+                          label="User Permission"
+                          control={control}
+                          options={permissionOptions}
+                          placeholder={
+                            loading
+                              ? "Loading permissions..."
+                              : "Select permission"
+                          }
+                          disabled={loading}
+                          rules={{ required: "Permission is required" }}
+                        />
                       </div>
 
                       <div className="col-md-8 mb-2">

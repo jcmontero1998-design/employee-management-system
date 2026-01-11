@@ -308,6 +308,10 @@ class AuthController extends BaseController
             $updateData['email'] = trim($data['email']);
         }
 
+        if (!empty($data['user_group_id'])) {
+            $updateData['user_group_id'] = trim($data['user_group_id']);
+        }
+
         // Update password if provided
         if (!empty($data['password'])) {
             $updateData['password'] = password_hash(trim($data['password']), PASSWORD_DEFAULT);

@@ -67,6 +67,7 @@ const Positions = () => {
   const { control, handleSubmit, reset } = methods;
 
   const abortControllerRef = useRef<AbortController | null>(null);
+  const fetchOnce = useRef(false);
 
   const triggerLoading = () => {
     setLoading(true);
@@ -75,7 +76,6 @@ const Positions = () => {
 
   const fetchData = useCallback(() => {
     setError(null);
-    triggerLoading();
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -124,6 +124,8 @@ const Positions = () => {
   };
 
   useEffect(() => {
+     if (fetchOnce.current) return; // prevent double fetch
+    fetchOnce.current = true;
     const fetchDepartments = async () => {
       try {
         setLoading(true);
@@ -283,7 +285,7 @@ const Positions = () => {
       ) : error ? (
         <p className="text-danger">{error}</p>
       ) : positions.length === 0 ? (
-        <p className="text-center">No department found</p>
+        <p className="text-center">No position found</p>
       ) : (
         <>
           <div className="table-responsive table-wrapper">

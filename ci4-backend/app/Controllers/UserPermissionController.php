@@ -12,6 +12,7 @@ class UserPermissionController extends BaseController
     public function index($userId = null)
     {
         $allowedSortFields = ['name', 'status'];
+        $status       = (string)($this->request->getGet('status') ?? '');
         $page       = (int)($this->request->getGet('page') ?? 1);
         $perPage    = (int)($this->request->getGet('perPage') ?? 10);
         $search = trim((string) ($this->request->getGet('search') ?? ''));
@@ -32,6 +33,7 @@ class UserPermissionController extends BaseController
         }
 
         $builder->where('id !=', '1');
+        if ($status) $builder->where('status =', $status);
 
         // countAllResults(false) keeps the builder state
         $total = $builder->countAllResults(false);

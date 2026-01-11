@@ -7,4 +7,6 @@ export interface User {
   firstname: string;
   middlename?: string;
   extension?: string;
+  user_group_id: number;
+  permission_name: string;
 }

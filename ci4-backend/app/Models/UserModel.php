@@ -48,8 +48,9 @@ class UserModel extends Model
         // ---- Query Builder ----
         $builder = $this->db->table('users u');
 
-        $builder->select('u.id, u.email, e.lastname, e.firstname, e.middlename, e.extension')
+        $builder->select('u.id, u.email, e.lastname, e.firstname, e.middlename, e.extension, up.name as permission_name')
             ->join('employees e', 'e.id = u.employee_id', 'left')
+            ->join('user_permission up', 'up.id = u.user_group_id', 'left')
             ->where('e.status', 'hired')
             ->groupBy('u.id');
 

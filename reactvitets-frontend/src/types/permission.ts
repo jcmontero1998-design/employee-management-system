@@ -4,3 +4,10 @@ export interface Permission {
   permissions: string[];
   status: "active" | "inactive";
 }
+
+export interface PermissionResponse {
+  data: Permission[];
+  total: number;
+  page: number;
+  perPage: number;
+}
