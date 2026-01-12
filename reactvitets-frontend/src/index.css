@@ -96,6 +96,20 @@ main,
     width: 130px !important;
   }
 }
+table thead th{
+ cursor: pointer;
+}
+
+table{
+  .fa[class*="fa-sort-amount"] {
+      font-size: 15px;
+      color: #adb5bd;
+      transition: color 0.15s ease, transform 0.15s ease;
+      vertical-align: middle;
+      font-weight: bold;
+      padding-right: 5px;
+    }
+}
 
 /* Style month/year dropdowns */
 .react-datepicker__month-select,

@@ -12,6 +12,7 @@ import PageHeader from "../components/PageHeader";
 import Status from "../components/Status";
 import FormSelect from "../components/FormSelect";
 import FormInput from "../components/FormInput";
+import SortIcon from "../components/SortIcon";
 
 type PositionForm = {
   name: string;
@@ -31,7 +32,7 @@ const Positions = () => {
   const [search, setSearch] = useState("");
   const [total, setTotal] = useState(0);
 
-  const [sort, setSort] = useState<Sort>({ field: "id", order: "ASC" });
+  const [sort, setSort] = useState<Sort>({ field: "name", order: "ASC" });
 
   /* modal state */
   const [modalShow, setModalShow] = useState(false); // Controls whether modal is mounted
@@ -56,7 +57,7 @@ const Positions = () => {
 
   // Central React Hook Form instance for modal
   const methods = useForm<PositionForm>({
-    mode: "onTouched", // errors appear on blur
+    mode: "all", // errors appear on blur
     defaultValues: {
       name: "",
       department_id: null,
@@ -76,6 +77,7 @@ const Positions = () => {
 
   const fetchData = useCallback(() => {
     setError(null);
+    triggerLoading();
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -124,11 +126,10 @@ const Positions = () => {
   };
 
   useEffect(() => {
-     if (fetchOnce.current) return; // prevent double fetch
+    if (fetchOnce.current) return; // prevent double fetch
     fetchOnce.current = true;
     const fetchDepartments = async () => {
       try {
-        setLoading(true);
         const res = await api.get("/department");
 
         // Ensure we always store an array
@@ -137,11 +138,10 @@ const Positions = () => {
           : [];
         setDepartments(data);
       } catch (err) {
-        if (import.meta.env.DEV) console.error("Failed to load departments:", err);
+        if (import.meta.env.DEV)
+          console.error("Failed to load departments:", err);
         setDepartments([]);
-      } finally {
-        setLoading(false);
-      }
+      } 
     };
 
     fetchDepartments();
@@ -292,9 +292,15 @@ const Positions = () => {
             <table className="table mb-0">
               <thead>
                 <tr>
-                  <th onClick={() => handleSort("name")}>Name</th>
-                  <th onClick={() => handleSort("name")}>Department</th>
-                  <th onClick={() => handleSort("status")}>Status</th>
+                  <th onClick={() => handleSort("name")}>
+                    Name <SortIcon field="name" sort={sort} />
+                  </th>
+                  <th onClick={() => handleSort("department")}>
+                    Department <SortIcon field="department" sort={sort} />
+                  </th>
+                  <th onClick={() => handleSort("status")}>
+                    Status <SortIcon field="status" sort={sort} />
+                  </th>
                   <th className="text-end pe-3">Actions</th>
                 </tr>
               </thead>

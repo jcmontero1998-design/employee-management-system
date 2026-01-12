@@ -8,6 +8,7 @@ import TableControls from "../../components/TableControls";
 import LoadingPage from "../../components/LoadingPage";
 import PageHeader from "../../components/PageHeader";
 import Status from "../../components/Status";
+import SortIcon from "../../components/SortIcon";
 
 const UserPermission = () => {
   const [permission, setPermission] = useState<Permission[]>([]);
@@ -20,7 +21,7 @@ const UserPermission = () => {
   const [search, setSearch] = useState("");
   const [total, setTotal] = useState(0);
 
-  const [sort, setSort] = useState<Sort>({ field: "id", order: "ASC" });
+  const [sort, setSort] = useState<Sort>({ field: "name", order: "ASC" });
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const navigate = useNavigate();
@@ -83,8 +84,6 @@ const UserPermission = () => {
 
   const handleAdd = () => navigate("/userpermission/create");
 
-
-
   return (
     <>
       <PageHeader
@@ -121,8 +120,12 @@ const UserPermission = () => {
             <table className="table mb-0">
               <thead>
                 <tr>
-                  <th onClick={() => handleSort("name")}>Permission Name</th>
-                  <th onClick={() => handleSort("name")}>Status</th>
+                  <th onClick={() => handleSort("name")}>
+                    Permission Name <SortIcon field="name" sort={sort} />
+                  </th>
+                  <th onClick={() => handleSort("status")}>
+                    Status <SortIcon field="status" sort={sort} />
+                  </th>
                   <th className="text-end pe-3">Actions</th>
                 </tr>
               </thead>
@@ -131,11 +134,15 @@ const UserPermission = () => {
                 {permission.map((data) => (
                   <tr key={data.id}>
                     <td>{data.name}</td>
-                    <td><Status status={data.status} /></td>
+                    <td>
+                      <Status status={data.status} />
+                    </td>
                     <td className="text-end pe-3 action">
                       <button
                         className="btn btn-sm btn-primary me-2"
-                        onClick={() => navigate(`/userpermission/edit/${data.id}`)}
+                        onClick={() =>
+                          navigate(`/userpermission/edit/${data.id}`)
+                        }
                       >
                         <i className="bi bi-pencil-fill"></i>
                       </button>

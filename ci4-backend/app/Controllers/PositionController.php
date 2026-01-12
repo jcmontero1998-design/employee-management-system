@@ -12,27 +12,33 @@ class PositionController extends BaseController
 
     public function index()
     {
-        $allowedSortFields = ['name', 'status'];
+        $allowedSortFields = [
+            'name'       => 'p.name',
+            'department' => 'd.name',
+            'status'     => 'p.status',
+        ];
         $page       = (int)($this->request->getGet('page') ?? 1);
         $perPage    = (int)($this->request->getGet('perPage') ?? 10);
         $search = trim((string) ($this->request->getGet('search') ?? ''));
-        $sortField = $this->request->getGet('sortField') ?? 'id';
-        $sortField = in_array($sortField, $allowedSortFields, true)
-            ? $sortField
-            : 'id';
+        $sortField = $this->request->getGet('sortField') ?? 'name';
         $sortOrder = strtoupper($this->request->getGet('sortOrder') ?? 'ASC');
         $sortOrder = $sortOrder === 'DESC' ? 'DESC' : 'ASC';
+        if (!array_key_exists($sortField, $allowedSortFields)) {
+            $sortField = 'name';
+        }
 
         // ---- Query Builder (SQL-safe) ----
         $builder = $this->model;
 
-        $builder->select('position.*, department.name as department_name');
-        $builder->join('department', 'department.id = position.department_id', 'left');
+        $builder->select('p.*, d.name as department_name')
+            ->from('position p')
+            ->join('department d', 'd.id = p.department_id', 'left')
+            ->groupBy('p.id');
 
         if ($search !== '') {
             $builder->groupStart()
-                ->like('name', $search)
-                ->orLike('department.name', $search)
+                ->like('p.name', $search)
+                ->orLike('d.name', $search)
                 ->groupEnd();
         }
 
@@ -40,8 +46,8 @@ class PositionController extends BaseController
         $total = $builder->countAllResults(false);
 
         $data = $builder
-            ->orderBy($sortField, $sortOrder)
-            ->paginate($perPage, 'group1', $page);
+            ->orderBy($allowedSortFields[$sortField], $sortOrder)
+            ->paginate($perPage, 'default', $page);
 
         // ---- Output encoding (XSS-safe) ----
         array_walk_recursive($data, function (&$value) {

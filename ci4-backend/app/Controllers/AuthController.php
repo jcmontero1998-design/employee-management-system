@@ -22,16 +22,20 @@ class AuthController extends BaseController
     {
         helper('jwt_helper');
 
-        $allowedSortFields = ['email', 'lastname', 'firstname', 'middlename'];
+        $allowedSortFields = [
+            'name'       => 'e.lastname, e.extension, e.firstname, e.middlename',
+            'email'      => 'u.email',
+            'permission' => 'up.name'
+        ];
         $page       = (int)($this->request->getGet('page') ?? 1);
         $perPage    = (int)($this->request->getGet('perPage') ?? 10);
         $search = trim((string) ($this->request->getGet('search') ?? ''));
-        $sortField = $this->request->getGet('sortField') ?? 'id';
-        $sortField = in_array($sortField, $allowedSortFields, true)
-            ? $sortField
-            : 'id';
+        $sortField = $this->request->getGet('sortField') ?? 'name';
         $sortOrder = strtoupper($this->request->getGet('sortOrder') ?? 'ASC');
         $sortOrder = $sortOrder === 'DESC' ? 'DESC' : 'ASC';
+        if (!array_key_exists($sortField, $allowedSortFields)) {
+            $sortField = 'name';
+        }
 
         $token = $this->request->getCookie('access_token');
         $user = decodeAccessToken($token);
@@ -43,6 +47,7 @@ class AuthController extends BaseController
             'sortField' => $sortField,
             'sortOrder' => $sortOrder,
             'user_id'   => $user->sub,
+            'allowedSortFields' => $allowedSortFields,
         ]);
 
         // XSS-safe output

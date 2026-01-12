@@ -12,6 +12,7 @@ import LoadingPage from "../components/LoadingPage";
 import PageHeader from "../components/PageHeader";
 import FormInput from "../components/FormInput";
 import FormSelect from "../components/FormSelect";
+import SortIcon from "../components/SortIcon";
 
 type LoginPayload = {
   email: string;
@@ -57,7 +58,7 @@ const Users = () => {
   const [search, setSearch] = useState("");
   const [total, setTotal] = useState(0);
 
-  const [sort, setSort] = useState<Sort>({ field: "id", order: "ASC" });
+  const [sort, setSort] = useState<Sort>({ field: "name", order: "ASC" });
 
   /* modal state */
   const [modalShow, setModalShow] = useState(false);
@@ -74,7 +75,6 @@ const Users = () => {
     fetchOnce.current = true;
     const fetchPermissions = async () => {
       try {
-        setLoading(true);
         const res = await api.get<PermissionResponse>("/permission", {
           params: {
             status: "active",
@@ -89,9 +89,7 @@ const Users = () => {
         if (import.meta.env.DEV)
           console.error("Failed to load permission:", err);
         setPermission([]);
-      } finally {
-        setLoading(false);
-      }
+      } 
     };
 
     fetchPermissions();
@@ -109,6 +107,7 @@ const Users = () => {
 
   const fetchData = useCallback(() => {
     setError(null);
+    triggerLoading();
 
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -239,9 +238,15 @@ const Users = () => {
           <table className="table mb-0">
             <thead>
               <tr>
-                <th onClick={() => handleSort("name")}>Name</th>
-                <th onClick={() => handleSort("name")}>Email</th>
-                <th onClick={() => handleSort("name")}>Permission</th>
+                <th onClick={() => handleSort("name")}>
+                  Name <SortIcon field="name" sort={sort} />
+                </th>
+                <th onClick={() => handleSort("email")}>
+                  Email <SortIcon field="email" sort={sort} />
+                </th>
+                <th onClick={() => handleSort("permission")}>
+                  Permission <SortIcon field="permission" sort={sort} />
+                </th>
                 <th className="text-end pe-3">Actions</th>
               </tr>
             </thead>

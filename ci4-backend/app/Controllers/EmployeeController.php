@@ -12,16 +12,22 @@ class EmployeeController extends BaseController
 
     public function index()
     {
-        $allowedSortFields = ['id', 'name', 'email', 'created_at'];
+        $allowedSortFields = [
+            'name'       => 'e.lastname, e.extension, e.firstname, e.middlename',
+            'email'      => 'e.email',
+            'department' => 'd.name',
+            'position'   => 'p.name',
+            'status'     => 'e.status',
+        ];
         $page       = (int)($this->request->getGet('page') ?? 1);
         $perPage    = (int)($this->request->getGet('perPage') ?? 10);
         $search = trim((string) ($this->request->getGet('search') ?? ''));
-        $sortField = $this->request->getGet('sortField') ?? 'id';
-        $sortField = in_array($sortField, $allowedSortFields, true)
-            ? $sortField
-            : 'id';
+        $sortField = $this->request->getGet('sortField') ?? 'name';
         $sortOrder = strtoupper($this->request->getGet('sortOrder') ?? 'ASC');
         $sortOrder = $sortOrder === 'DESC' ? 'DESC' : 'ASC';
+        if (!array_key_exists($sortField, $allowedSortFields)) {
+            $sortField = 'name';
+        }
 
         // ---- Query Builder (SQL-safe) ----
         $builder = $this->model;
@@ -50,7 +56,7 @@ class EmployeeController extends BaseController
         $total = $builder->countAllResults(false);
 
         $employees = $builder
-            ->orderBy($sortField, $sortOrder)
+            ->orderBy($allowedSortFields[$sortField], $sortOrder)
             ->paginate($perPage, 'default', $page);
 
         // ---- Output encoding (XSS-safe) ----

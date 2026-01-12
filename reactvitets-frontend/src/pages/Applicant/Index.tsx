@@ -1,14 +1,15 @@
-import { useEffect, useState, useCallback, useRef } from "react";
 import api from "../../api";
-import type { Employee } from "../../types/employee";
-import { formatFullname } from "../../types/utils";
-import EmployeeStatus from "../../components/EmployeeStatus";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { formatFullname } from "../../types/utils";
+import type { Employee } from "../../types/employee";
+import type { Sort } from "../../types/sort";
+import EmployeeStatus from "../../components/EmployeeStatus";
 import Pagination from "../../components/Pagination";
 import TableControls from "../../components/TableControls";
 import LoadingPage from "../../components/LoadingPage";
 import PageHeader from "../../components/PageHeader";
-import type { Sort } from "../../types/sort";
+import SortIcon from "../../components/SortIcon";
 
 const Employees = () => {
   const [applicant, setApplicant] = useState<Employee[]>([]);
@@ -21,7 +22,7 @@ const Employees = () => {
   const [search, setSearch] = useState("");
   const [total, setTotal] = useState(0);
 
-  const [sort, setSort] = useState<Sort>({ field: "id", order: "ASC" });
+  const [sort, setSort] = useState<Sort>({ field: "name", order: "ASC" });
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const navigate = useNavigate();
@@ -126,10 +127,18 @@ const Employees = () => {
             <table className="table mb-0">
               <thead>
                 <tr>
-                  <th onClick={() => handleSort("name")}>Employee</th>
-                  <th onClick={() => handleSort("email")}>Email</th>
-                  <th onClick={() => handleSort("status")}>Contact</th>
-                  <th onClick={() => handleSort("status")}>Status</th>
+                  <th onClick={() => handleSort("name")}>
+                    Employee <SortIcon field="name" sort={sort} />
+                  </th>
+                  <th onClick={() => handleSort("email")}>
+                    Email <SortIcon field="email" sort={sort} />
+                  </th>
+                  <th onClick={() => handleSort("contact")}>
+                    Contact <SortIcon field="contact" sort={sort} />
+                  </th>
+                  <th onClick={() => handleSort("status")}>
+                    Status <SortIcon field="status" sort={sort} />
+                  </th>
                   <th className="text-end pe-3">Actions</th>
                 </tr>
               </thead>

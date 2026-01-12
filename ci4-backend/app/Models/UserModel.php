@@ -41,9 +41,10 @@ class UserModel extends Model
         $search    = $params['search']    ?? '';
         $page      = max(1, (int) ($params['page'] ?? 1));
         $perPage   = max(1, (int) ($params['perPage'] ?? 10));
-        $sortField = $params['sortField'] ?? 'u.id';
+        $sortField = $params['sortField'] ?? 'name';
         $sortOrder = strtolower($params['sortOrder'] ?? 'asc');
         $userId = $params['user_id'];
+        $allowedSortFields = $params['allowedSortFields'];
 
         // ---- Query Builder ----
         $builder = $this->db->table('users u');
@@ -68,27 +69,13 @@ class UserModel extends Model
             $builder->where('u.id !=', $userId);
         }
 
-        /* ---- Whitelist sortable fields ---- */
-        $allowedSort = [
-            'u.id',
-            'u.email',
-            'e.lastname',
-            'e.firstname',
-        ];
-
-        if (!in_array($sortField, $allowedSort, true)) {
-            $sortField = 'u.id';
-        }
-
-        $sortOrder = $sortOrder === 'desc' ? 'desc' : 'asc';
-
         /* ---- Pagination ---- */
         $offset = ($page - 1) * $perPage;
 
         $total = $builder->countAllResults(false);
 
         $data = $builder
-            ->orderBy($sortField, $sortOrder)
+            ->orderBy($allowedSortFields[$sortField], $sortOrder)
             ->limit($perPage, $offset)
             ->get()
             ->getResultArray();

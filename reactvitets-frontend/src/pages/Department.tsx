@@ -3,14 +3,15 @@ import { useEffect, useState, useCallback, useRef } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import type { Department } from "../types/department";
 import type { Sort } from "../types/sort";
+import type { Option } from "../components/FormSelect";
 import Pagination from "../components/Pagination";
 import TableControls from "../components/TableControls";
 import LoadingPage from "../components/LoadingPage";
 import PageHeader from "../components/PageHeader";
 import Status from "../components/Status";
-import type { Option } from "../components/FormSelect";
 import FormSelect from "../components/FormSelect";
 import FormInput from "../components/FormInput";
+import SortIcon from "../components/SortIcon";
 
 type DepartmentForm = {
   name: string;
@@ -39,7 +40,7 @@ const Departments = () => {
   const [search, setSearch] = useState("");
   const [total, setTotal] = useState(0);
 
-  const [sort, setSort] = useState<Sort>({ field: "id", order: "ASC" });
+  const [sort, setSort] = useState<Sort>({ field: "name", order: "ASC" });
 
   /* modal state */
   const [modalShow, setModalShow] = useState(false);
@@ -243,8 +244,12 @@ const Departments = () => {
           <table className="table mb-0">
             <thead>
               <tr>
-                <th onClick={() => handleSort("name")}>Name</th>
-                <th onClick={() => handleSort("status")}>Status</th>
+                <th onClick={() => handleSort("name")}>
+                  Name <SortIcon field="name" sort={sort} />
+                </th>
+                <th onClick={() => handleSort("status")}>
+                  Status <SortIcon field="status" sort={sort} />
+                </th>
                 <th className="text-end pe-3">Actions</th>
               </tr>
             </thead>
