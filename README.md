@@ -1,4 +1,4 @@
-Employee Management System
+#Employee Management System
 A simple Employee Management System built with CodeIgniter 4 (backend) and React + Vite + TypeScript (frontend). Designed for managing applicants, employees, departments, positions, and user permissions.
 
 Table of Contents
